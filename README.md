@@ -1,2 +1,0 @@
-# bhaibhaicomputer
-Computer Training Center.
