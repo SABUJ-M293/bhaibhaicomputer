@@ -35,7 +35,7 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         }
 
-        /* Running Notice Ticker (Medium-Slow Speed) */
+        /* Running Notice Ticker */
         .ticker-wrapper {
             overflow: hidden;
             white-space: nowrap;
@@ -58,9 +58,32 @@
             background: linear-gradient(135deg, #ffffff 0%, #eef6f8 60%, #e0eff4 100%);
         }
 
+        /* Course Dropdown Menu (Hover & Click) */
+        .course-dropdown-container:hover .course-dropdown-menu,
+        .course-dropdown-menu.open {
+            display: block;
+            animation: fadeDrop 0.2s ease-out;
+        }
+        @keyframes fadeDrop {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Course Card Hover/Click Orange Overlay (Matching Screenshot 6) */
+        .course-card-box .orange-hover-overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .course-card-box:hover .orange-hover-overlay,
+        .course-card-box.active-overlay .orange-hover-overlay {
+            opacity: 1;
+            visibility: visible;
+        }
+
         /* Smooth Page Fade-In Transition */
         .page-view {
-            animation: fadeInPage 0.35s ease-in-out;
+            animation: fadeInPage 0.3s ease-in-out;
         }
         @keyframes fadeInPage {
             from { opacity: 0; transform: translateY(8px); }
@@ -71,7 +94,7 @@
 <body class="text-slate-800 antialiased flex flex-col min-h-screen">
 
     <!-- ========================================================= -->
-    <!-- PERMANENTLY FROZEN TOP SECTION (MARKED IN SCREENSHOT)     -->
+    <!-- PERMANENTLY FROZEN TOP SECTION                            -->
     <!-- ========================================================= -->
     <div id="frozen-top-wrapper">
         <!-- 1. Top Notice Bar -->
@@ -113,11 +136,11 @@
             </div>
         </div>
 
-        <!-- 3. Single-Line Clean Header / Navbar -->
+        <!-- 3. Single-Line Clean Header / Navbar with Course Dropdown -->
         <header class="bg-gradient-to-r from-sky-50 via-white to-orange-50 border-b border-slate-200">
             <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
                 <div class="flex justify-between items-center h-20 gap-3">
-                    <!-- Logo & Brand Name (Strictly Single-Line) -->
+                    <!-- Logo & Brand Name -->
                     <button onclick="switchPage('home')" class="flex items-center gap-2.5 shrink-0 text-left focus:outline-none">
                         <img src="logo.jpeg" alt="ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-youth-orange shadow shrink-0">
                         <div class="whitespace-nowrap">
@@ -132,9 +155,37 @@
 
                     <!-- Desktop Single-Line Navigation -->
                     <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-sm font-bold text-slate-700 whitespace-nowrap">
-                        <button onclick="switchPage('courses')" class="bg-youth-orange hover-youth-orange text-white px-3.5 py-2 rounded-md flex items-center gap-1.5 shadow-sm transition">
-                            <i class="fa-solid fa-grip text-xs"></i> কোর্স <i class="fa-solid fa-chevron-down text-[10px]"></i>
-                        </button>
+                        
+                        <!-- Course Dropdown Button (Hover & Click like Screenshot 1) -->
+                        <div class="relative course-dropdown-container py-2">
+                            <button onclick="toggleCourseDropdown()" id="course-dropdown-btn" class="bg-youth-orange hover-youth-orange text-white px-4 py-2 rounded-md flex items-center gap-1.5 shadow-sm transition">
+                                <i class="fa-solid fa-grip text-xs"></i> কোর্স <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                            </button>
+                            <!-- Dropdown List -->
+                            <div id="course-dropdown-menu" class="course-dropdown-menu hidden absolute left-0 top-full w-56 bg-white rounded-md shadow-xl border border-slate-200 py-2 z-50 text-slate-700 font-semibold">
+                                <button onclick="openCourseCategory('basic')" class="w-full text-left px-5 py-2.5 hover:bg-orange-50 hover:text-youth-orange transition flex items-center justify-between">
+                                    <span>বেসিক কোর্স</span>
+                                    <i class="fa-solid fa-angle-right text-xs text-slate-400"></i>
+                                </button>
+                                <button onclick="openCourseCategory('online')" class="w-full text-left px-5 py-2.5 hover:bg-orange-50 hover:text-youth-orange transition flex items-center justify-between border-t border-slate-100">
+                                    <span>অনলাইন কোর্স</span>
+                                    <i class="fa-solid fa-angle-right text-xs text-slate-400"></i>
+                                </button>
+                                <button onclick="openCourseCategory('diploma')" class="w-full text-left px-5 py-2.5 hover:bg-orange-50 hover:text-youth-orange transition flex items-center justify-between border-t border-slate-100">
+                                    <span>ডিপ্লোমা কোর্স</span>
+                                    <i class="fa-solid fa-angle-right text-xs text-slate-400"></i>
+                                </button>
+                                <button onclick="openCourseCategory('other')" class="w-full text-left px-5 py-2.5 hover:bg-orange-50 hover:text-youth-orange transition flex items-center justify-between border-t border-slate-100">
+                                    <span>অন্যান্য কোর্স সমূহ</span>
+                                    <i class="fa-solid fa-angle-right text-xs text-slate-400"></i>
+                                </button>
+                                <button onclick="openCourseCategory('all')" class="w-full text-left px-5 py-2.5 bg-slate-50 hover:bg-orange-100 text-youth-teal font-bold transition flex items-center justify-between border-t border-slate-200">
+                                    <span>সকল কোর্স দেখুন</span>
+                                    <i class="fa-solid fa-layer-group text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
                         <button onclick="switchPage('home')" id="nav-home" class="nav-link text-youth-orange transition">হোম</button>
                         <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="hover:text-youth-orange transition">
                             পরীক্ষার ফলাফল
@@ -158,9 +209,15 @@
             </div>
 
             <!-- Mobile Dropdown -->
-            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg text-sm font-semibold">
+            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-1.5 shadow-lg text-sm font-semibold max-h-[80vh] overflow-y-auto">
                 <button onclick="switchPage('home')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">হোম</button>
-                <button onclick="switchPage('courses')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">কোর্সসমূহ</button>
+                <div class="border-y border-slate-100 py-1.5 my-1">
+                    <p class="px-3 text-xs font-bold text-youth-orange uppercase mb-1">কোর্স ক্যাটাগরি:</p>
+                    <button onclick="openCourseCategory('basic')" class="block w-full text-left py-1.5 px-5 rounded hover:bg-orange-50">› বেসিক কোর্স</button>
+                    <button onclick="openCourseCategory('online')" class="block w-full text-left py-1.5 px-5 rounded hover:bg-orange-50">› অনলাইন কোর্স</button>
+                    <button onclick="openCourseCategory('diploma')" class="block w-full text-left py-1.5 px-5 rounded hover:bg-orange-50">› ডিপ্লোমা কোর্স</button>
+                    <button onclick="openCourseCategory('other')" class="block w-full text-left py-1.5 px-5 rounded hover:bg-orange-50">› অন্যান্য কোর্স সমূহ</button>
+                </div>
                 <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="block py-2 px-3 rounded hover:bg-orange-50 text-youth-orange">পরীক্ষার ফলাফল (Result)</a>
                 <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="block py-2 px-3 rounded hover:bg-orange-50 text-youth-orange">সার্টিফিকেট ভেরিফিকেশন</a>
                 <button onclick="switchPage('gallery')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">ফটো গ্যালারী</button>
@@ -174,7 +231,7 @@
     <!-- END OF PERMANENTLY FROZEN TOP SECTION                     -->
     <!-- ========================================================= -->
 
-    <!-- MAIN CONTENT CONTAINER (Auto-padded below fixed header) -->
+    <!-- MAIN CONTENT CONTAINER -->
     <main id="main-content" class="flex-1" style="padding-top: 152px;">
 
         <!-- PAGE 1: LANDING PAGE (HOME) -->
@@ -216,8 +273,8 @@
                                 <button onclick="switchPage('admission')" class="bg-youth-orange hover-youth-orange text-white px-6 py-3 rounded-md font-bold text-sm sm:text-base shadow-md transition">
                                     ছাত্র/ছাত্রী ভর্তির আবেদন
                                 </button>
-                                <button onclick="switchPage('courses')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-3 rounded-md font-bold text-sm sm:text-base shadow-md transition">
-                                    সকল কোর্স দেখুন
+                                <button onclick="openCourseCategory('all')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-3 rounded-md font-bold text-sm sm:text-base shadow-md transition">
+                                    সকল কোর্স ও ফি দেখুন
                                 </button>
                                 <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="bg-youth-teal hover:bg-slate-800 text-white px-6 py-3 rounded-md font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
                                     <i class="fa-solid fa-certificate text-amber-300"></i> রেজাল্ট ও সার্টিফিকেট ভেরিফিকেশন
@@ -274,247 +331,84 @@
                 </div>
             </section>
 
-            <!-- Quick Navigation Cards on Landing Page -->
+            <!-- Course Categories Quick Cards on Landing Page -->
             <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-extrabold text-youth-teal">আমাদের চলমান কোর্স ক্যাটাগরি সমূহ</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">যেকোনো ক্যাটাগরিতে ক্লিক করে কোর্সের মেয়াদ, কোর্স কোড ও কোর্স ফি দেখুন</p>
+                </div>
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <button onclick="switchPage('courses')" class="bg-white p-6 rounded-xl shadow-md border border-slate-100 hover:border-youth-orange transition text-left group">
+                    <button onclick="openCourseCategory('basic')" class="bg-white p-6 rounded-xl shadow-md border border-slate-100 hover:border-youth-orange transition text-left group">
                         <div class="w-12 h-12 rounded-lg bg-orange-100 text-youth-orange flex items-center justify-center text-xl mb-3">
-                            <i class="fa-solid fa-laptop-code"></i>
+                            <i class="fa-solid fa-desktop"></i>
                         </div>
-                        <h4 class="font-bold text-slate-900 text-lg group-hover:text-youth-orange">আমাদের কোর্সসমূহ</h4>
-                        <p class="text-xs text-slate-500 mt-1">৩ মাস, ৬ মাস ও ১ বছর মেয়াদী ৭টি কোর্স দেখুন ›</p>
+                        <h4 class="font-bold text-slate-900 text-lg group-hover:text-youth-orange">বেসিক কোর্স (Basic)</h4>
+                        <p class="text-xs text-slate-500 mt-1">অফিস অ্যাপ্লিকেশন, গ্রাফিক্স, ডিজিটাল মার্কেটিং ও অটোক্যাড ›</p>
                     </button>
 
-                    <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-xl shadow-md border border-slate-100 hover:border-youth-teal transition text-left group">
+                    <button onclick="openCourseCategory('online')" class="bg-white p-6 rounded-xl shadow-md border border-slate-100 hover:border-youth-teal transition text-left group">
                         <div class="w-12 h-12 rounded-lg bg-sky-100 text-youth-teal flex items-center justify-center text-xl mb-3">
-                            <i class="fa-solid fa-certificate"></i>
+                            <i class="fa-solid fa-wifi"></i>
                         </div>
-                        <h4 class="font-bold text-slate-900 text-lg group-hover:text-youth-teal">রেজাল্ট ও সার্টিফিকেট</h4>
-                        <p class="text-xs text-slate-500 mt-1">সরাসরি youthict.org থেকে ফলাফল ও সনদ যাচাই ›</p>
-                    </a>
-
-                    <button onclick="switchPage('gallery')" class="bg-white p-6 rounded-xl shadow-md border border-slate-100 hover:border-emerald-600 transition text-left group">
-                        <div class="w-12 h-12 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-3">
-                            <i class="fa-solid fa-images"></i>
-                        </div>
-                        <h4 class="font-bold text-slate-900 text-lg group-hover:text-emerald-700">ফটো গ্যালারী</h4>
-                        <p class="text-xs text-slate-500 mt-1">বাস্তব কম্পিউটার ল্যাব ও পরীক্ষার খণ্ডচিত্র দেখুন ›</p>
+                        <h4 class="font-bold text-slate-900 text-lg group-hover:text-youth-teal">অনলাইন কোর্স (Online)</h4>
+                        <p class="text-xs text-slate-500 mt-1">৬ মাস মেয়াদী অফিস অ্যাপ্লিকেশন ও ডিজিটাল মার্কেটিং ›</p>
                     </button>
 
-                    <button onclick="switchPage('admission')" class="bg-white p-6 rounded-xl shadow-md border border-slate-100 hover:border-youth-orange transition text-left group">
-                        <div class="w-12 h-12 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-3">
-                            <i class="fa-solid fa-user-plus"></i>
+                    <button onclick="openCourseCategory('diploma')" class="bg-white p-6 rounded-xl shadow-md border border-slate-100 hover:border-emerald-600 transition text-left group">
+                        <div class="w-12 h-12 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-graduation-cap"></i>
                         </div>
-                        <h4 class="font-bold text-slate-900 text-lg group-hover:text-youth-orange">অনলাইন ভর্তি ফরম</h4>
-                        <p class="text-xs text-slate-500 mt-1">ঘরে বসেই পছন্দের কোর্সে ভর্তির আবেদন করুন ›</p>
+                        <h4 class="font-bold text-slate-900 text-lg group-hover:text-emerald-700">ডিপ্লোমা কোর্স (Diploma)</h4>
+                        <p class="text-xs text-slate-500 mt-1">১ বছর মেয়াদী ডিপ্লোমা ইন কম্পিউটার, ওয়েব ও গ্রাফিক্স ›</p>
+                    </button>
+
+                    <button onclick="openCourseCategory('other')" class="bg-white p-6 rounded-xl shadow-md border border-slate-100 hover:border-purple-600 transition text-left group">
+                        <div class="w-12 h-12 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-lg group-hover:text-purple-700">অন্যান্য কোর্স সমূহ</h4>
+                        <p class="text-xs text-slate-500 mt-1">শর্টহ্যান্ড, আইসিটি এডুকেশন, ইলেকট্রিক্যাল ও টেকনিক্যাল কোর্স ›</p>
                     </button>
                 </div>
             </section>
         </div>
 
-        <!-- PAGE 2: COURSES PAGE (SEPARATE VIEW) -->
+        <!-- ========================================================= -->
+        <!-- PAGE 2: COURSE CATEGORY PAGE (MATCHING SCREENSHOTS 2-6)   -->
+        <!-- ========================================================= -->
         <div id="page-courses" class="page-view hidden">
-            <div class="bg-youth-teal text-white py-8 px-4">
+            <!-- Deep Teal Banner matching Screenshot 2 -->
+            <div class="bg-youth-teal text-white py-8 px-4 relative overflow-hidden">
                 <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
                     <div>
-                        <h2 class="text-2xl sm:text-3xl font-bold">কোর্সসমূহ ও প্রশিক্ষণের মেয়াদ</h2>
-                        <p class="text-xs sm:text-sm text-sky-200 mt-1">Youth ICT অনুমোদিত কারিকুলাম — ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার, রুহিয়া, ঠাকুরগাঁও</p>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">কোর্স ক্যাটাগরি</h2>
+                        <p class="text-xs sm:text-sm text-sky-200 mt-1">যুগের সাথে তাল মিলিয়ে সাজানো হয়েছে আমাদের কোর্স কারিকুলাম। (কোর্স ফি ও ঘণ্টা দেখতে কার্ডের ওপর মাউস রাখুন বা ক্লিক করুন)</p>
                     </div>
-                    <button onclick="switchPage('home')" class="bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-md text-xs sm:text-sm font-bold">
+                    <button onclick="switchPage('home')" class="bg-youth-orange hover-youth-orange text-white px-4 py-2 rounded-md text-xs sm:text-sm font-bold shadow">
                         <i class="fa-solid fa-house mr-1"></i> হোম পেজে ফিরুন
                     </button>
                 </div>
             </div>
 
-            <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <!-- Dynamic Duration Filter Tabs -->
-                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
-                    <button onclick="filterDynamicCourses('all')" id="btn-all" class="dyn-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-youth-orange text-white shadow transition">
-                        সকল কোর্স (৭টি)
-                    </button>
-                    <button onclick="filterDynamicCourses('3m')" id="btn-3m" class="dyn-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-orange-50 transition">
-                        ৩ মাস মেয়াদী
-                    </button>
-                    <button onclick="filterDynamicCourses('6m')" id="btn-6m" class="dyn-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-orange-50 transition">
-                        ৬ মাস মেয়াদী (অফলাইন ও অনলাইন)
-                    </button>
-                    <button onclick="filterDynamicCourses('1y')" id="btn-1y" class="dyn-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-orange-50 transition">
-                        ১ বছর মেয়াদী (ডিপ্লোমা)
-                    </button>
+            <!-- Category Switcher Pills -->
+            <div class="bg-white border-b border-slate-200 py-3 px-4">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-slate-500 mr-2">ক্যাটাগরি বাছাই করুন:</span>
+                    <button onclick="openCourseCategory('all')" id="cat-pill-all" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-youth-orange text-white transition">সকল কোর্স</button>
+                    <button onclick="openCourseCategory('basic')" id="cat-pill-basic" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-orange-50 transition">বেসিক কোর্স (Basic Course)</button>
+                    <button onclick="openCourseCategory('online')" id="cat-pill-online" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-orange-50 transition">অনলাইন কোর্স (Online Course)</button>
+                    <button onclick="openCourseCategory('diploma')" id="cat-pill-diploma" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-orange-50 transition">ডিপ্লোমা কোর্স (Diploma Courses)</button>
+                    <button onclick="openCourseCategory('other')" id="cat-pill-other" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-orange-50 transition">অন্যান্য কোর্স সমূহ (Other Course)</button>
                 </div>
+            </div>
 
-                <!-- 7 Specific Courses Grid -->
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7" id="dynamic-courses-grid">
-                    
-                    <!-- 1. কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম — ৩ মাস -->
-                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="3m">
-                        <div class="h-44 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 p-5 text-white flex flex-col justify-between">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-slate-950/40 text-xs font-bold px-3 py-1 rounded-full">মেয়াদ: ৩ মাস</span>
-                                <div class="flex gap-1 text-xs font-bold">
-                                    <span class="bg-blue-700 px-2 py-1 rounded">Word</span>
-                                    <span class="bg-emerald-700 px-2 py-1 rounded">Excel</span>
-                                </div>
-                            </div>
-                            <h3 class="text-xl font-bold leading-snug">কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম</h3>
-                        </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
-                                    <span><i class="fa-regular fa-clock text-youth-orange mr-1"></i> মেয়াদ: ৩ মাস</span>
-                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">সরকারি সনদপ্রাপ্ত</span>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-600 mb-4">MS Word, MS Excel, MS PowerPoint, বাংলা ও ইংরেজি টাইপিং (বিজয় ও অভ্র) এবং ইন্টারনেট ব্যবহার।</p>
-                            </div>
-                            <button onclick="selectCourseAndOpenAdmission('কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম (৩ মাস)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
-                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 2. এ্যাডভান্স কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম — ৬ মাস -->
-                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="6m">
-                        <div class="h-44 bg-gradient-to-r from-indigo-900 via-purple-800 to-orange-600 p-5 text-white flex flex-col justify-between">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-slate-950/40 text-xs font-bold px-3 py-1 rounded-full">মেয়াদ: ৬ মাস</span>
-                                <i class="fa-solid fa-laptop-file text-2xl text-amber-300"></i>
-                            </div>
-                            <h3 class="text-xl font-bold leading-snug">এ্যাডভান্স কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম</h3>
-                        </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
-                                    <span><i class="fa-regular fa-clock text-youth-orange mr-1"></i> মেয়াদ: ৬ মাস</span>
-                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">সরকারি সনদপ্রাপ্ত</span>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-600 mb-4">অ্যাডভান্সড এক্সেল ফর্মুলা ও হিসাব-নিকাশ, MS Access ডাটাবেজ, অফিসিয়াল ডকুমেন্টেশন ও ই-সেবা।</p>
-                            </div>
-                            <button onclick="selectCourseAndOpenAdmission('এ্যাডভান্স কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম (৬ মাস)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
-                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 3. ডিপ্লোমা ইন কম্পিউটার — ১ বছর -->
-                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="1y">
-                        <div class="h-44 bg-gradient-to-r from-teal-800 via-emerald-700 to-teal-600 p-5 text-white flex flex-col justify-between">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">মেয়াদ: ১ বছর</span>
-                                <i class="fa-solid fa-graduation-cap text-2xl text-amber-300"></i>
-                            </div>
-                            <h3 class="text-xl font-bold leading-snug">ডিপ্লোমা ইন কম্পিউটার</h3>
-                        </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
-                                    <span><i class="fa-regular fa-clock text-youth-orange mr-1"></i> মেয়াদ: ১ বছর</span>
-                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">ডিপ্লোমা সনদ</span>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-600 mb-4">অফিস অ্যাপ্লিকেশন, ডাটাবেজ ম্যানেজমেন্ট, বেসিক গ্রাফিক্স, হার্ডওয়্যার এবং ইন্টারনেট টেকনোলজি।</p>
-                            </div>
-                            <button onclick="selectCourseAndOpenAdmission('ডিপ্লোমা ইন কম্পিউটার (১ বছর)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
-                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 4. এ্যাডভান্স ডিপ্লোমা ইন কম্পিউটার — ১ বছর -->
-                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="1y">
-                        <div class="h-44 bg-gradient-to-r from-blue-900 via-indigo-800 to-cyan-700 p-5 text-white flex flex-col justify-between">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">মেয়াদ: ১ বছর</span>
-                                <i class="fa-solid fa-award text-2xl text-amber-300"></i>
-                            </div>
-                            <h3 class="text-xl font-bold leading-snug">এ্যাডভান্স ডিপ্লোমা ইন কম্পিউটার</h3>
-                        </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
-                                    <span><i class="fa-regular fa-clock text-youth-orange mr-1"></i> মেয়াদ: ১ বছর</span>
-                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">অ্যাডভান্স ডিপ্লোমা</span>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-600 mb-4">উচ্চতর অফিস ম্যানেজমেন্ট, প্রোগ্রামিং বেসিক, ওয়েব ডিজাইন, গ্রাফিক্স এবং নেটওয়ার্কিং প্রশিক্ষণ।</p>
-                            </div>
-                            <button onclick="selectCourseAndOpenAdmission('এ্যাডভান্স ডিপ্লোমা ইন কম্পিউটার (১ বছর)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
-                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 5. ডিপ্লোমা ইন শর্টহ্যান্ড — ১ বছর -->
-                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="1y">
-                        <div class="h-44 bg-gradient-to-r from-slate-800 via-youth-teal to-sky-800 p-5 text-white flex flex-col justify-between">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">মেয়াদ: ১ বছর</span>
-                                <i class="fa-solid fa-keyboard text-2xl text-amber-300"></i>
-                            </div>
-                            <h3 class="text-xl font-bold leading-snug">ডিপ্লোমা ইন শর্টহ্যান্ড</h3>
-                        </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
-                                    <span><i class="fa-regular fa-clock text-youth-orange mr-1"></i> মেয়াদ: ১ বছর</span>
-                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">সরকারি চাকরির বিশেষ কোর্স</span>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-600 mb-4">সাঁটলিপি (বাংলা ও ইংরেজি), দ্রুত কম্পিউটার মুদ্রাক্ষর এবং অফিস সেক্রেটারিয়াল সায়েন্স প্রশিক্ষণ।</p>
-                            </div>
-                            <button onclick="selectCourseAndOpenAdmission('ডিপ্লোমা ইন শর্টহ্যান্ড (১ বছর)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
-                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 6. ডিজিটাল মার্কেটিং — ৬ মাস (অনলাইন) -->
-                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="6m">
-                        <div class="h-44 bg-gradient-to-r from-indigo-950 via-blue-900 to-cyan-700 p-5 text-white flex flex-col justify-between">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-youth-orange text-white text-xs font-bold px-3 py-1 rounded-full">৬ মাস (অনলাইন)</span>
-                                <i class="fa-solid fa-bullhorn text-2xl text-amber-400"></i>
-                            </div>
-                            <h3 class="text-xl font-bold leading-snug text-amber-300">ডিজিটাল মার্কেটিং</h3>
-                        </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
-                                    <span><i class="fa-solid fa-wifi text-youth-orange mr-1"></i> ৬ মাস (অনলাইন ব্যাচ)</span>
-                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">ফ্রিল্যান্সিং ও সনদ</span>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-600 mb-4">Facebook ও YouTube মার্কেটিং, SEO, কন্টেন্ট মার্কেটিং এবং আন্তর্জাতিক মার্কেটপ্লেস গাইডলাইন।</p>
-                            </div>
-                            <button onclick="selectCourseAndOpenAdmission('ডিজিটাল মার্কেটিং (৬ মাস - অনলাইন)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
-                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 7. গ্রাফিক্স ডিজাইন — ৬ মাস (অনলাইন) -->
-                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="6m">
-                        <div class="h-44 bg-gradient-to-r from-purple-800 via-fuchsia-700 to-pink-600 p-5 text-white flex flex-col justify-between">
-                            <div class="flex justify-between items-center">
-                                <span class="bg-youth-orange text-white text-xs font-bold px-3 py-1 rounded-full">৬ মাস (অনলাইন)</span>
-                                <i class="fa-solid fa-pen-nib text-2xl text-amber-300"></i>
-                            </div>
-                            <h3 class="text-xl font-bold leading-snug">গ্রাফিক্স ডিজাইন</h3>
-                        </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
-                                    <span><i class="fa-solid fa-wifi text-youth-orange mr-1"></i> ৬ মাস (অনলাইন ব্যাচ)</span>
-                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">ফ্রিল্যান্সিং ও সনদ</span>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-600 mb-4">Adobe Photoshop, Adobe Illustrator, লোগো, ব্যানার, বিজনেস কার্ড ও প্রিন্ট ডিজাইন প্রজেক্ট।</p>
-                            </div>
-                            <button onclick="selectCourseAndOpenAdmission('গ্রাফিক্স ডিজাইন (৬ মাস - অনলাইন)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
-                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
+            <!-- Dynamic Courses Container (Rendered by JS with Hover/Click Fee Overlay) -->
+            <section class="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12" id="courses-dynamic-container">
+                <!-- JavaScript will render Basic, Online, Diploma, and Other Courses here -->
             </section>
         </div>
 
-        <!-- PAGE 3: PHOTO GALLERY PAGE (SEPARATE VIEW) -->
+        <!-- PAGE 3: PHOTO GALLERY PAGE -->
         <div id="page-gallery" class="page-view hidden">
             <div class="bg-youth-teal text-white py-8 px-4">
                 <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
@@ -558,7 +452,7 @@
             </section>
         </div>
 
-        <!-- PAGE 4: ABOUT US PAGE (SEPARATE VIEW) -->
+        <!-- PAGE 4: ABOUT US PAGE -->
         <div id="page-about" class="page-view hidden">
             <div class="bg-youth-teal text-white py-8 px-4">
                 <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
@@ -612,7 +506,7 @@
             </section>
         </div>
 
-        <!-- PAGE 5: CONTACT PAGE (SEPARATE VIEW) -->
+        <!-- PAGE 5: CONTACT PAGE -->
         <div id="page-contact" class="page-view hidden">
             <div class="bg-youth-teal text-white py-8 px-4">
                 <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
@@ -692,7 +586,7 @@
             </section>
         </div>
 
-        <!-- PAGE 6: ONLINE ADMISSION PAGE (SEPARATE VIEW) -->
+        <!-- PAGE 6: ONLINE ADMISSION PAGE -->
         <div id="page-admission" class="page-view hidden">
             <div class="bg-youth-teal text-white py-8 px-4 mb-10">
                 <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
@@ -763,13 +657,45 @@
                                     <label class="block font-semibold text-slate-700 mb-1">কোর্স নির্বাচন করুন (Course) *</label>
                                     <select id="selected-course" required class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none bg-white">
                                         <option value="">-- কোর্স নির্বাচন করুন --</option>
-                                        <option value="কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম (৩ মাস)">কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম (৩ মাস)</option>
-                                        <option value="এ্যাডভান্স কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম (৬ মাস)">এ্যাডভান্স কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম (৬ মাস)</option>
-                                        <option value="ডিপ্লোমা ইন কম্পিউটার (১ বছর)">ডিপ্লোমা ইন কম্পিউটার (১ বছর)</option>
-                                        <option value="এ্যাডভান্স ডিপ্লোমা ইন কম্পিউটার (১ বছর)">এ্যাডভান্স ডিপ্লোমা ইন কম্পিউটার (১ বছর)</option>
-                                        <option value="ডিপ্লোমা ইন শর্টহ্যান্ড (১ বছর)">ডিপ্লোমা ইন শর্টহ্যান্ড (১ বছর)</option>
-                                        <option value="ডিজিটাল মার্কেটিং (৬ মাস - অনলাইন)">ডিজিটাল মার্কেটিং (৬ মাস - অনলাইন)</option>
-                                        <option value="গ্রাফিক্স ডিজাইন (৬ মাস - অনলাইন)">গ্রাফিক্স ডিজাইন (৬ মাস - অনলাইন)</option>
+                                        <optgroup label="Basic Course">
+                                            <option value="Office Application Program (৩ মাস)">Office Application Program (৩ মাস)</option>
+                                            <option value="Advance Office Application Program (৬ মাস)">Advance Office Application Program (৬ মাস)</option>
+                                            <option value="Digital Marketing (৬ মাস)">Digital Marketing (৬ মাস)</option>
+                                            <option value="Office Application & Graphic Design">Office Application & Graphic Design</option>
+                                            <option value="Office Application, Web Browsing & Troubleshooting">Office Application, Web Browsing & Troubleshooting</option>
+                                            <option value="Office Application & Troubleshooting">Office Application & Troubleshooting</option>
+                                            <option value="Outsourcing">Outsourcing</option>
+                                            <option value="Advance Word Press">Advance Word Press</option>
+                                            <option value="Advance Programming">Advance Programming</option>
+                                            <option value="Professional Graphic Design">Professional Graphic Design</option>
+                                            <option value="Graphics Design">Graphics Design</option>
+                                            <option value="Professional AutoCad 2D & 3D">Professional AutoCad 2D & 3D</option>
+                                        </optgroup>
+                                        <optgroup label="Online Course">
+                                            <option value="Office Application Program (Online - ৬ মাস)">Office Application Program (Online - ৬ মাস)</option>
+                                            <option value="Digital Marketing (Online - ৬ মাস)">Digital Marketing (Online - ৬ মাস)</option>
+                                        </optgroup>
+                                        <optgroup label="Diploma Courses">
+                                            <option value="Advance Diploma in Computer Science (১ বছর)">Advance Diploma in Computer Science (১ বছর)</option>
+                                            <option value="Higher Diploma in Computer Science (১ বছর)">Higher Diploma in Computer Science (১ বছর)</option>
+                                            <option value="Diploma in Graphics Design (১ বছর)">Diploma in Graphics Design (১ বছর)</option>
+                                            <option value="Diploma in Web Design (১ বছর)">Diploma in Web Design (১ বছর)</option>
+                                            <option value="Diploma in Computer (১ বছর)">Diploma in Computer (১ বছর)</option>
+                                            <option value="Diploma in Computer, Browsing & Troubleshoot (১ বছর)">Diploma in Computer, Browsing & Troubleshoot (১ বছর)</option>
+                                            <option value="Diploma in AutoCAD (১ বছর)">Diploma in AutoCAD (১ বছর)</option>
+                                        </optgroup>
+                                        <optgroup label="Other Course">
+                                            <option value="Diploma in Secretarial Science (Shorthand) - ১ বছর">Diploma in Secretarial Science (Shorthand) - ১ বছর</option>
+                                            <option value="ICT Education">ICT Education</option>
+                                            <option value="Professional 3DS MAX">Professional 3DS MAX</option>
+                                            <option value="Professional 3D Studio Max">Professional 3D Studio Max</option>
+                                            <option value="General Electrician">General Electrician</option>
+                                            <option value="Basic Electronics">Basic Electronics</option>
+                                            <option value="Dress Making & Tailoring">Dress Making & Tailoring</option>
+                                            <option value="Estimate & Costing">Estimate & Costing</option>
+                                            <option value="SketchUp 3D">SketchUp 3D</option>
+                                            <option value="ETABS Structural Analysis & Design">ETABS Structural Analysis & Design</option>
+                                        </optgroup>
                                     </select>
                                 </div>
                             </div>
@@ -876,9 +802,10 @@
             <div>
                 <h4 class="font-bold uppercase tracking-wider text-white mb-3">COURSE</h4>
                 <ul class="space-y-2 text-sky-200 text-xs">
-                    <li><button onclick="switchPage('courses'); filterDynamicCourses('3m')" class="hover:text-amber-300">› ৩ মাস মেয়াদী কোর্স</button></li>
-                    <li><button onclick="switchPage('courses'); filterDynamicCourses('6m')" class="hover:text-amber-300">› ৬ মাস মেয়াদী কোর্স (অনলাইন/অফলাইন)</button></li>
-                    <li><button onclick="switchPage('courses'); filterDynamicCourses('1y')" class="hover:text-amber-300">› ১ বছর মেয়াদী ডিপ্লোমা কোর্স</button></li>
+                    <li><button onclick="openCourseCategory('basic')" class="hover:text-amber-300">› Basic Course (বেসিক কোর্স)</button></li>
+                    <li><button onclick="openCourseCategory('online')" class="hover:text-amber-300">› Online Course (অনলাইন কোর্স)</button></li>
+                    <li><button onclick="openCourseCategory('diploma')" class="hover:text-amber-300">› Diploma Course (ডিপ্লোমা কোর্স)</button></li>
+                    <li><button onclick="openCourseCategory('other')" class="hover:text-amber-300">› Other Course (অন্যান্য কোর্স)</button></li>
                 </ul>
             </div>
 
@@ -903,7 +830,172 @@
     </a>
 
     <script>
-        // Automatically adjust top padding of main content so nothing hides under the permanently frozen header
+        // Complete Course Database (Matching all Youth ICT Screenshots with Code, Hours & Fees)
+        const youthCoursesData = {
+            basic: {
+                title: "Basic Course",
+                courses: [
+                    { name: "Office Application Program", code: "OAP-101", hours: "৩৬০.০০ ঘণ্টা (৩/৬ মাস)", fee: "৩৫০০.০০ ৳", icon: "fa-file-word", gradient: "from-red-700 via-orange-600 to-amber-500" },
+                    { name: "Advance Office Application Program", code: "AOAP-102", hours: "৭২০.০০ ঘণ্টা (৬ মাস)", fee: "৫০০০.০০ ৳", icon: "fa-laptop-file", gradient: "from-indigo-900 via-purple-800 to-orange-500" },
+                    { name: "Digital Marketing", code: "DM-103", hours: "৩৬০.০০ ঘণ্টা (৬ মাস)", fee: "৬০০০.০০ ৳", icon: "fa-bullhorn", gradient: "from-blue-800 via-indigo-700 to-cyan-500" },
+                    { name: "Office Application & Graphic Design", code: "OAGD-104", hours: "৭২০.০০ ঘণ্টা (৬ মাস)", fee: "৬৫০০.০০ ৳", icon: "fa-layer-group", gradient: "from-purple-900 via-indigo-800 to-blue-600" },
+                    { name: "Office Application, Web Browsing & Troubleshooting", code: "OAWBT-105", hours: "৭২০.০০ ঘণ্টা (৬ মাস)", fee: "৫৫০০.০০ ৳", icon: "fa-globe", gradient: "from-cyan-700 via-teal-600 to-emerald-500" },
+                    { name: "Office Application & Troubleshooting", code: "OAT-106", hours: "৩৬০.০০ ঘণ্টা (৩/৬ মাস)", fee: "৪৫০০.০০ ৳", icon: "fa-screwdriver-wrench", gradient: "from-orange-700 via-amber-600 to-yellow-500" },
+                    { name: "Outsourcing", code: "OUT-107", hours: "৩৬০.০০ ঘণ্টা (৬ মাস)", fee: "৬০০০.০০ ৳", icon: "fa-earth-asia", gradient: "from-slate-800 via-blue-900 to-sky-700" },
+                    { name: "Advance Word Press", code: "AWP-108", hours: "৩৬০.০০ ঘণ্টা (৬ মাস)", fee: "৬৫০০.০০ ৳", icon: "fa-brands fa-wordpress", gradient: "from-sky-800 via-blue-700 to-indigo-600" },
+                    { name: "Advance Programming", code: "AP-109", hours: "৭২০.০০ ঘণ্টা (৬ মাস)", fee: "৮০০০.০০ ৳", icon: "fa-code", gradient: "from-slate-900 via-indigo-950 to-purple-800" },
+                    { name: "Professional Graphic Design", code: "PGD-110", hours: "৭২০.০০ ঘণ্টা (৬ মাস)", fee: "৭০০০.০০ ৳", icon: "fa-pen-nib", gradient: "from-blue-900 via-indigo-800 to-violet-600" },
+                    { name: "Graphics Design", code: "GD-111", hours: "৩৬০.০০ ঘণ্টা (৩/৬ মাস)", fee: "৫৫০০.০০ ৳", icon: "fa-palette", gradient: "from-fuchsia-800 via-purple-700 to-pink-600" },
+                    { name: "Professional AutoCad 2D & 3D", code: "ACAD-112", hours: "৩৬০.০০ ঘণ্টা (৬ মাস)", fee: "৭৫০০.০০ ৳", icon: "fa-compass-drafting", gradient: "from-rose-800 via-red-700 to-orange-600" }
+                ]
+            },
+            online: {
+                title: "Online Course",
+                courses: [
+                    { name: "Office Application Program (Online)", code: "ON-OAP-201", hours: "৩৬০.০০ ঘণ্টা (৬ মাস)", fee: "৩০০০.০০ ৳", icon: "fa-laptop-code", gradient: "from-teal-800 via-cyan-700 to-sky-600" },
+                    { name: "Digital Marketing (Online)", code: "ON-DM-202", hours: "৩৬০.০০ ঘণ্টা (৬ মাস)", fee: "৫০০০.০০ ৳", icon: "fa-bullhorn", gradient: "from-indigo-950 via-blue-900 to-orange-600" }
+                ]
+            },
+            diploma: {
+                title: "Diploma Courses",
+                courses: [
+                    { name: "Advance Diploma in Computer Science", code: "ADCS-301", hours: "১৪৪০.০০ ঘণ্টা (১ বছর)", fee: "১২০০০.০০ ৳", icon: "fa-graduation-cap", gradient: "from-emerald-800 via-green-700 to-teal-600" },
+                    { name: "Higher Diploma in Computer Science", code: "HDCS-302", hours: "১৪৪০.০০ ঘণ্টা (১ বছর)", fee: "১৪০০০.০০ ৳", icon: "fa-award", gradient: "from-blue-900 via-indigo-800 to-sky-600" },
+                    { name: "Diploma in Graphics Design", code: "DGD-303", hours: "১৪৪০.০০ ঘণ্টা (১ বছর)", fee: "১০০০০.০০ ৳", icon: "fa-pen-nib", gradient: "from-sky-900 via-teal-800 to-emerald-700" },
+                    { name: "Diploma in Web Design", code: "DWD-304", hours: "১৪৪০.০০ ঘণ্টা (১ বছর)", fee: "১১০০০.০০ ৳", icon: "fa-code", gradient: "from-cyan-700 via-sky-600 to-blue-600" },
+                    { name: "Diploma in Computer", code: "DC-305", hours: "১৪৪০.০০ ঘণ্টা (১ বছর)", fee: "৯৫০০.০০ ৳", icon: "fa-desktop", gradient: "from-blue-800 via-sky-700 to-cyan-600" },
+                    { name: "Diploma in Computer, Browsing & Troubleshoot", code: "DCBT-306", hours: "১৪৪০.০০ ঘণ্টা (১ বছর)", fee: "১০৫০০.০০ ৳", icon: "fa-network-wired", gradient: "from-slate-900 via-indigo-950 to-amber-700" },
+                    { name: "Diploma in AutoCAD", code: "DACAD-307", hours: "১৪৪০.০০ ঘণ্টা (১ বছর)", fee: "১১৫০০.০০ ৳", icon: "fa-compass-drafting", gradient: "from-indigo-950 via-blue-900 to-slate-800" }
+                ]
+            },
+            other: {
+                title: "Other Course",
+                courses: [
+                    { name: "Diploma in Secretarial Science (Shorthand)", code: "DSS-401", hours: "১৪৪০.০০ ঘণ্টা (১ বছর)", fee: "৯০০০.০০ ৳", icon: "fa-keyboard", gradient: "from-emerald-800 via-teal-700 to-amber-600" },
+                    { name: "Sprayer Mechanic", code: "SM-402", hours: "৩৬০.০০ ঘণ্টা (৬ মাস)", fee: "৬৫০০.০০ ৳", icon: "fa-spray-can", gradient: "from-cyan-700 via-teal-600 to-sky-500" },
+                    { name: "ICT Education", code: "ICTE-403", hours: "৩৬০.০০ ঘণ্টা (৬ মাস)", fee: "৪০০০.০০ ৳", icon: "fa-book-open-reader", gradient: "from-blue-900 via-indigo-800 to-purple-700" },
+                    { name: "Refrigeration & Air Conditioning (RAC)", code: "RAC-404", hours: "৭২০.০০ ঘণ্টা (৬ মাস)", fee: "৮৫০০.০০ ৳", icon: "fa-snowflake", gradient: "from-sky-800 via-cyan-700 to-slate-700" },
+                    { name: "Professional 3DS MAX", code: "3DMAX", hours: "৭২০.০০ ঘণ্টা (৬ মাস)", fee: "১০০০০.০০ ৳", icon: "fa-cubes", gradient: "from-slate-800 via-zinc-700 to-orange-600" },
+                    { name: "Professional 3D Studio Max", code: "3DSM-406", hours: "৭২০.০০ ঘণ্টা (৬ মাস)", fee: "১০০০০.০০ ৳", icon: "fa-cube", gradient: "from-indigo-900 via-slate-800 to-amber-700" },
+                    { name: "6G Welding Course", code: "6GW-407", hours: "৭২০.০০ ঘণ্টা (৬ মাস)", fee: "১২০০০.০০ ৳", icon: "fa-fire-flame-curved", gradient: "from-amber-800 via-orange-700 to-slate-800" },
+                    { name: "General Electrician", code: "GE-408", hours: "৭২০.০০ ঘণ্টা (৬ মাস)", fee: "৭৫০০.০০ ৳", icon: "fa-bolt", gradient: "from-blue-800 via-sky-700 to-orange-600" },
+                    { name: "Basic Electronics", code: "BE-409", hours: "৩৬০.০০ ঘণ্টা (৬ মাস)", fee: "৬০০০.০০ ৳", icon: "fa-microchip", gradient: "from-rose-800 via-orange-700 to-slate-800" },
+                    { name: "Dress Making & Tailoring", code: "DMT-410", hours: "৩৬০.০০ ঘণ্টা (৬ মাস)", fee: "৫০০০.০০ ৳", icon: "fa-scissors", gradient: "from-purple-800 via-pink-700 to-rose-600" },
+                    { name: "Estimate & Costing", code: "EC-411", hours: "৩৬০.০০ ঘণ্টা (৬ মাস)", fee: "৬০০০.০০ ৳", icon: "fa-calculator", gradient: "from-youth-teal via-sky-800 to-amber-600" },
+                    { name: "SketchUp 3D", code: "SK3D-412", hours: "৩৬০.০০ ঘণ্টা (৬ মাস)", fee: "৭০০০.০০ ৳", icon: "fa-building", gradient: "from-slate-900 via-blue-900 to-red-700" },
+                    { name: "ETABS Structural Analysis & Design", code: "ETABS-413", hours: "৭২০.০০ ঘণ্টা (৬ মাস)", fee: "৯০০০.০০ ৳", icon: "fa-city", gradient: "from-emerald-900 via-teal-800 to-amber-600" }
+                ]
+            }
+        };
+
+        // Render Courses with Screenshot 6 Orange Hover/Click Overlay (Course Code, Hours, Stars & Fee Box)
+        function renderCourseSection(catKey) {
+            const cat = youthCoursesData[catKey];
+            let cardsHtml = '';
+
+            cat.courses.forEach(c => {
+                cardsHtml += `
+                    <div onclick="this.classList.toggle('active-overlay')" class="course-card-box bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col">
+                        <!-- Top Image Banner with Orange Hover/Click Overlay -->
+                        <div class="relative h-44 bg-gradient-to-br ${c.gradient} p-5 text-white flex flex-col justify-between overflow-hidden">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-black/30 text-[11px] font-bold px-2.5 py-0.5 rounded">${cat.title}</span>
+                                <i class="fa-solid ${c.icon} text-3xl text-white/80"></i>
+                            </div>
+                            <h4 class="text-lg font-extrabold leading-snug drop-shadow">${c.name}</h4>
+
+                            <!-- Exact Screenshot 6 Orange Hover/Click Overlay -->
+                            <div class="orange-hover-overlay absolute inset-0 bg-[#f26522] p-5 flex flex-col justify-between text-white">
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold tracking-wide">Course Code: ${c.code}</p>
+                                    <p class="text-xs sm:text-sm font-semibold mt-1">${c.hours}</p>
+                                    <div class="flex items-center gap-1 text-white text-xs mt-2">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-regular fa-star"></i>
+                                    </div>
+                                </div>
+                                <div class="flex items-end justify-between gap-2">
+                                    <button onclick="event.stopPropagation(); selectCourseAndOpenAdmission('${c.name} (${c.code})')" class="bg-white text-[#f26522] hover:bg-slate-100 text-xs font-extrabold px-3 py-2 rounded shadow transition">
+                                        ভর্তি আবেদন ›
+                                    </button>
+                                    <div class="bg-[#003b5c] text-white px-3.5 py-2 rounded-md text-right shadow-md border border-sky-400/30">
+                                        <span class="block text-[10px] text-sky-200 leading-none">কোর্স ফি:</span>
+                                        <span class="text-xs sm:text-sm font-extrabold">${c.fee}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Title Bar -->
+                        <div class="p-4 bg-slate-50 flex-1 flex items-center justify-between gap-2 border-t border-slate-100">
+                            <h3 class="font-bold text-slate-800 text-sm leading-snug">${c.name}</h3>
+                            <span class="text-[11px] font-bold text-youth-orange shrink-0">ফি দেখুন ›</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            return `
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${cat.title}</h3>
+                        <span class="text-youth-orange font-bold text-lg">→</span>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${cardsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Open Course Category View (from Dropdown, Pills, or Cards)
+        function openCourseCategory(categoryKey) {
+            switchPage('courses');
+            const container = document.getElementById('courses-dynamic-container');
+            
+            // Update active pill styling
+            document.querySelectorAll('.cat-pill').forEach(pill => {
+                if (pill.id === 'cat-pill-' + categoryKey) {
+                    pill.classList.add('bg-youth-orange', 'text-white');
+                    pill.classList.remove('bg-slate-100', 'text-slate-700');
+                } else {
+                    pill.classList.remove('bg-youth-orange', 'text-white');
+                    pill.classList.add('bg-slate-100', 'text-slate-700');
+                }
+            });
+
+            // Close course dropdown if open
+            document.getElementById('course-dropdown-menu').classList.remove('open');
+
+            if (categoryKey === 'all') {
+                container.innerHTML = 
+                    renderCourseSection('basic') +
+                    renderCourseSection('online') +
+                    renderCourseSection('diploma') +
+                    renderCourseSection('other');
+            } else {
+                container.innerHTML = renderCourseSection(categoryKey);
+            }
+        }
+
+        // Toggle Course Dropdown on Click
+        function toggleCourseDropdown() {
+            document.getElementById('course-dropdown-menu').classList.toggle('open');
+        }
+
+        // Close Dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const container = document.querySelector('.course-dropdown-container');
+            const menu = document.getElementById('course-dropdown-menu');
+            if (container && !container.contains(e.target)) {
+                menu.classList.remove('open');
+            }
+        });
+
+        // Automatically adjust top padding of main content
         function adjustMainPadding() {
             const frozenHeader = document.getElementById('frozen-top-wrapper');
             const mainContent = document.getElementById('main-content');
@@ -946,34 +1038,26 @@
             adjustMainPadding();
         });
 
-        // Dynamic Course Duration Filter
-        function filterDynamicCourses(duration) {
-            const cards = document.querySelectorAll('.dyn-course-card');
-            const buttons = document.querySelectorAll('.dyn-tab');
-
-            buttons.forEach(btn => {
-                if (btn.id === 'btn-' + duration) {
-                    btn.classList.add('bg-youth-orange', 'text-white', 'shadow');
-                    btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
-                } else {
-                    btn.classList.remove('bg-youth-orange', 'text-white', 'shadow');
-                    btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700');
-                }
-            });
-
-            cards.forEach(card => {
-                if (duration === 'all' || card.dataset.duration === duration) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
         // Select Course and Open Admission Page Directly
         function selectCourseAndOpenAdmission(courseName) {
             switchPage('admission');
-            document.getElementById('selected-course').value = courseName;
+            const selectEl = document.getElementById('selected-course');
+            // Try exact match or add option dynamically if needed
+            let matched = false;
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (courseName.includes(selectEl.options[i].value) && selectEl.options[i].value !== "") {
+                    selectEl.selectedIndex = i;
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) {
+                const opt = document.createElement('option');
+                opt.value = courseName;
+                opt.text = courseName;
+                selectEl.add(opt);
+                selectEl.value = courseName;
+            }
         }
 
         // Submit Form to WhatsApp (01715672225)
