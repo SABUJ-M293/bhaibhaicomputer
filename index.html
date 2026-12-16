@@ -10,138 +10,180 @@
     <style>
         body {
             font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 50%, #f0fdf4 100%);
         }
-        .hero-pattern {
-            background-color: #0f172a;
-            background-image: radial-gradient(#1e293b 1px, transparent 1px);
-            background-size: 24px 24px;
+        /* Gorgeous Hero Background */
+        .hero-gorgeous {
+            background: radial-gradient(circle at top right, #1e1b4b 0%, #0f172a 45%, #064e3b 100%);
+            position: relative;
         }
+        .hero-gorgeous::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 26px 26px;
+            pointer-events: none;
+        }
+        /* Gorgeous Header Gradient */
+        .header-gorgeous {
+            background: linear-gradient(90deg, #0f172a 0%, #1e1b4b 50%, #172554 100%);
+        }
+        /* Victory Day Ticker Banner */
         .victory-banner {
-            background: linear-gradient(90deg, #006a4e 0%, #005a42 40%, #f42a41 50%, #005a42 60%, #006a4e 100%);
+            background: linear-gradient(90deg, #065f46 0%, #991b1b 50%, #065f46 100%);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker-track {
+            display: inline-block;
+            padding-left: 100%;
+            animation: ticker-scroll 24s linear infinite;
+        }
+        .victory-banner:hover .ticker-track {
+            animation-play-state: paused;
+        }
+        @keyframes ticker-scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="text-slate-800 antialiased">
 
-    <!-- Victory Day Greeting Banner -->
-    <div class="victory-banner text-white text-sm sm:text-base py-2.5 px-4 text-center font-semibold shadow-sm">
-        <span class="inline-block bg-white/20 px-2.5 py-0.5 rounded-full text-xs mr-2">🇧🇩 ১৬ই ডিসেম্বর</span>
-        ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারের পক্ষ থেকে সকলকে <strong>মহান বিজয় দিবসের আন্তরিক শুভেচ্ছা ও অভিনন্দন!</strong>
+    <!-- Running TV-Style Victory Day Greeting Banner -->
+    <div class="victory-banner text-white text-sm sm:text-base py-2.5 font-semibold shadow-md border-b border-amber-400/30">
+        <div class="ticker-track">
+            <span class="inline-flex items-center gap-2 mx-8">
+                <span class="bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full text-xs font-bold">🇧🇩 মহান বিজয় দিবস</span>
+                ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারের পক্ষ থেকে সকলকে <strong>মহান বিজয় দিবসের আন্তরিক শুভেচ্ছা ও অভিনন্দন!</strong>
+            </span>
+            <span class="inline-flex items-center gap-2 mx-8 text-amber-200">
+                ★ গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের <strong>যুব উন্নয়ন অধিদপ্তর</strong> কর্তৃক অনুমোদিত ও সরকারি সনদ প্রদানকারী প্রতিষ্ঠান — নতুন সেশনে ভর্তি চলছে!
+            </span>
+            <span class="inline-flex items-center gap-2 mx-8">
+                <span class="bg-emerald-400 text-slate-950 px-2.5 py-0.5 rounded-full text-xs font-bold">📞 যোগাযোগ</span>
+                পরিচালনায়: মোঃ জাহাঙ্গীর হোসেন (এম.এ) | মোবাইল ও WhatsApp: <strong>01715-672225</strong> | রুহিয়া, ঠাকুরগাঁও।
+            </span>
+        </div>
     </div>
 
-    <!-- Government Approval Notice Bar -->
-    <div class="bg-emerald-900 text-emerald-100 text-xs sm:text-sm py-1.5 px-4 text-center font-medium border-b border-emerald-800">
-        <i class="fa-solid fa-certificate text-amber-300 mr-1.5"></i>
-        গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের <strong>যুব উন্নয়ন অধিদপ্তর</strong> কর্তৃক অনুমোদিত ও সরকারি সনদ প্রদানকারী প্রতিষ্ঠান — নতুন সেশনে ভর্তি চলছে!
-    </div>
-
-    <!-- Header / Navbar -->
-    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-slate-100">
+    <!-- Gorgeous Header / Navbar -->
+    <header class="header-gorgeous text-white shadow-xl sticky top-0 z-50 border-b border-indigo-500/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <!-- Logo & Brand Name -->
-                <a href="#" class="flex items-center gap-3">
-                    <img src="logo.jpeg" alt="ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার লোগো" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-emerald-600 shadow-md shrink-0">
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div class="relative">
+                        <div class="absolute -inset-0.5 bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 rounded-full blur opacity-75 group-hover:opacity-100 transition"></div>
+                        <img src="logo.jpeg" alt="ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার লোগো" class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-white shadow-md shrink-0">
+                    </div>
                     <div>
-                        <h1 class="text-lg sm:text-2xl font-bold text-slate-900 leading-tight">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</h1>
-                        <p class="text-xs sm:text-sm text-emerald-700 font-medium flex items-center gap-1">
-                            <i class="fa-solid fa-location-dot"></i> ভাই ভাই ট্রেনিং সেন্টার, রুহিয়া, ঠাকুরগাঁও
+                        <h1 class="text-lg sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-200 to-emerald-300 leading-tight">
+                            ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার
+                        </h1>
+                        <p class="text-xs sm:text-sm text-cyan-300 font-medium flex items-center gap-1">
+                            <i class="fa-solid fa-location-dot text-amber-400"></i> ভাই ভাই ট্রেনিং সেন্টার, রুহিয়া, ঠাকুরগাঁও
                         </p>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center space-x-6 font-medium text-slate-700">
-                    <a href="#home" class="hover:text-blue-600 transition">হোম</a>
-                    <a href="#courses" class="hover:text-blue-600 transition">কোর্সসমূহ</a>
-                    <a href="#gallery" class="hover:text-blue-600 transition">প্রশিক্ষণ চিত্র</a>
-                    <a href="#certificate" class="hover:text-blue-600 transition">সরকারি সনদ</a>
-                    <a href="#contact" class="hover:text-blue-600 transition">যোগাযোগ</a>
-                    <a href="#admission" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-semibold shadow-sm transition">
+                <nav class="hidden md:flex items-center space-x-6 font-medium text-slate-200">
+                    <a href="#home" class="hover:text-amber-300 transition">হোম</a>
+                    <a href="#courses" class="hover:text-amber-300 transition">কোর্সসমূহ</a>
+                    <a href="#gallery" class="hover:text-amber-300 transition">প্রশিক্ষণ চিত্র</a>
+                    <a href="#certificate" class="hover:text-amber-300 transition">সরকারি সনদ</a>
+                    <a href="#contact" class="hover:text-amber-300 transition">যোগাযোগ</a>
+                    <a href="#admission" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-amber-500/25 transition transform hover:scale-105">
                         অনলাইন ভর্তি
                     </a>
                 </nav>
 
                 <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="md:hidden text-slate-700 hover:text-blue-600 text-2xl focus:outline-none">
+                <button id="mobile-menu-btn" class="md:hidden text-amber-300 hover:text-white text-2xl focus:outline-none">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
-            <a href="#home" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-medium">হোম</a>
-            <a href="#courses" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-medium">কোর্সসমূহ</a>
-            <a href="#gallery" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-medium">প্রশিক্ষণ চিত্র</a>
-            <a href="#certificate" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-medium">সরকারি সনদ</a>
-            <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-medium">যোগাযোগ</a>
-            <a href="#admission" class="block text-center bg-blue-600 text-white py-2.5 rounded-lg font-semibold mt-2">অনলাইন ভর্তি</a>
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-indigo-500/30 px-4 pt-3 pb-5 space-y-2 shadow-2xl text-slate-200">
+            <a href="#home" class="block py-2 px-3 rounded-lg hover:bg-indigo-950 font-medium">হোম</a>
+            <a href="#courses" class="block py-2 px-3 rounded-lg hover:bg-indigo-950 font-medium">কোর্সসমূহ</a>
+            <a href="#gallery" class="block py-2 px-3 rounded-lg hover:bg-indigo-950 font-medium">প্রশিক্ষণ চিত্র</a>
+            <a href="#certificate" class="block py-2 px-3 rounded-lg hover:bg-indigo-950 font-medium">সরকারি সনদ</a>
+            <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-indigo-950 font-medium">যোগাযোগ</a>
+            <a href="#admission" class="block text-center bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 py-2.5 rounded-lg font-bold mt-2">অনলাইন ভর্তি</a>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-pattern text-white py-16 lg:py-24 relative overflow-hidden">
+    <!-- Gorgeous Hero Section -->
+    <section id="home" class="hero-gorgeous text-white py-16 lg:py-24 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 px-4 py-1.5 rounded-full text-sm font-medium">
+                    <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500/20 to-emerald-500/20 border border-amber-400/40 text-amber-300 px-4 py-1.5 rounded-full text-sm font-semibold shadow-sm">
                         <i class="fa-solid fa-award text-amber-400"></i>
                         যুব উন্নয়ন অধিদপ্তর কর্তৃক সরকারি সনদ প্রদান
                     </div>
                     <h2 class="text-3xl sm:text-5xl font-bold leading-tight">
-                        দক্ষতা অর্জনে গড়ুন উজ্জ্বল ভবিষ্যৎ — <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</span>
+                        দক্ষতা অর্জনে গড়ুন উজ্জ্বল ভবিষ্যৎ — <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-cyan-300 to-emerald-300">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</span>
                     </h2>
-                    <p class="text-slate-300 text-lg leading-relaxed max-w-2xl">
+                    <p class="text-slate-200 text-lg leading-relaxed max-w-2xl">
                         রুহিয়া, ঠাকুরগাঁও-এর একটি নির্ভরযোগ্য ও আধুনিক তথ্যপ্রযুক্তি প্রশিক্ষণ প্রতিষ্ঠান। হাতে-কলমে প্র্যাকটিক্যাল ক্লাস, অভিজ্ঞ প্রশিক্ষক এবং কোর্স শেষে যুব উন্নয়ন অধিদপ্তরের সরকারি সনদের মাধ্যমে নিজেকে চাকরির বাজার ও ফ্রিল্যান্সিংয়ের জন্য প্রস্তুত করুন।
                     </p>
                     <div class="flex flex-wrap gap-4 pt-2">
-                        <a href="#admission" class="bg-emerald-600 hover:bg-emerald-500 text-white px-7 py-3.5 rounded-xl font-semibold text-lg shadow-lg shadow-emerald-900/30 transition flex items-center gap-2">
+                        <a href="#admission" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 px-7 py-3.5 rounded-xl font-bold text-lg shadow-lg shadow-emerald-500/30 transition transform hover:-translate-y-0.5 flex items-center gap-2">
                             <i class="fa-solid fa-user-plus"></i> এখনই ভর্তি হন
                         </a>
-                        <a href="https://wa.me/8801715672225?text=আসসালামু%20আলাইকুম,%20ভাই%20ভাই%20কম্পিউটার%20ট্রেনিং%20সেন্টারে%20ভর্তি%20সম্পর্কে%20জানতে%20চাই।" target="_blank" class="bg-green-600 hover:bg-green-500 text-white px-6 py-3.5 rounded-xl font-semibold text-lg transition flex items-center gap-2">
+                        <a href="https://wa.me/8801715672225?text=আসসালামু%20আলাইকুম,%20ভাই%20ভাই%20কম্পিউটার%20ট্রেনিং%20সেন্টারে%20ভর্তি%20সম্পর্কে%20জানতে%20চাই।" target="_blank" class="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 border border-green-400/40 text-white px-6 py-3.5 rounded-xl font-semibold text-lg shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2">
                             <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp মেসেজ
                         </a>
                     </div>
 
                     <!-- Quick Stats -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800 max-w-lg">
-                        <div>
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg">
+                        <div class="bg-white/5 backdrop-blur-sm p-3 rounded-xl border border-white/10">
                             <div class="text-2xl sm:text-3xl font-bold text-amber-400">১০০%</div>
-                            <div class="text-xs sm:text-sm text-slate-400">প্র্যাকটিক্যাল প্রশিক্ষণ</div>
+                            <div class="text-xs sm:text-sm text-slate-300">প্র্যাকটিক্যাল প্রশিক্ষণ</div>
                         </div>
-                        <div>
+                        <div class="bg-white/5 backdrop-blur-sm p-3 rounded-xl border border-white/10">
                             <div class="text-2xl sm:text-3xl font-bold text-emerald-400">সরকারি</div>
-                            <div class="text-xs sm:text-sm text-slate-400">যুব উন্নয়ন সনদ</div>
+                            <div class="text-xs sm:text-sm text-slate-300">যুব উন্নয়ন সনদ</div>
                         </div>
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-bold text-blue-400">৩ ও ৬ মাস</div>
-                            <div class="text-xs sm:text-sm text-slate-400">মেয়াদী সার্টিফিকেট কোর্স</div>
+                        <div class="bg-white/5 backdrop-blur-sm p-3 rounded-xl border border-white/10">
+                            <div class="text-2xl sm:text-3xl font-bold text-cyan-400">৩ ও ৬ মাস</div>
+                            <div class="text-xs sm:text-sm text-slate-300">মেয়াদী সার্টিফিকেট কোর্স</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Side Info Card -->
+                <!-- Right Side Gorgeous Glass Card -->
                 <div class="lg:col-span-5">
-                    <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-2xl">
-                        <div class="flex items-center justify-between border-b border-slate-700 pb-4 mb-5">
+                    <div class="bg-gradient-to-br from-indigo-950/90 via-slate-900/90 to-emerald-950/90 backdrop-blur-md border border-amber-400/30 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-5">
                             <div>
-                                <span class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">প্রতিষ্ঠানের তথ্য</span>
+                                <span class="text-xs uppercase tracking-wider text-amber-400 font-bold">প্রতিষ্ঠানের তথ্য</span>
                                 <h3 class="text-xl font-bold text-white">ভাই ভাই ট্রেনিং সেন্টার</h3>
                             </div>
-                            <img src="logo.jpeg" alt="মোঃ জাহাঙ্গীর হোসেন" class="w-14 h-14 rounded-full object-cover border-2 border-amber-400">
+                            <img src="logo.jpeg" alt="মোঃ জাহাঙ্গীর হোসেন" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 shadow-lg">
                         </div>
-                        <ul class="space-y-4 text-slate-300">
+                        <ul class="space-y-4 text-slate-200">
                             <li class="flex items-start gap-3">
                                 <i class="fa-solid fa-user-tie text-amber-400 mt-1"></i>
-                                <span><strong>পরিচালনায়:</strong> মোঃ জাহাঙ্গীর হোসেন (এম.এ)</span>
+                                <span><strong>পরিচালনায়:</strong> <span class="text-amber-200 font-semibold">মোঃ জাহাঙ্গীর হোসেন (এম.এ)</span></span>
                             </li>
                             <li class="flex items-start gap-3">
                                 <i class="fa-solid fa-check-circle text-emerald-400 mt-1"></i>
                                 <span><strong>সনদ কর্তৃপক্ষ:</strong> যুব উন্নয়ন অধিদপ্তর (সরকারি সনদ যা দেশে ও বিদেশে সরকারি-বেসরকারি চাকরিতে গ্রহণযোগ্য)।</span>
                             </li>
                             <li class="flex items-start gap-3">
-                                <i class="fa-solid fa-check-circle text-emerald-400 mt-1"></i>
+                                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
                                 <span><strong>কোর্সের মেয়াদ:</strong> ৩ মাস (৩৬০ ঘণ্টা) এবং ৬ মাস (৭২০ ঘণ্টা) মেয়াদী নিয়মিত ও সাপ্তাহিক ব্যাচ।</span>
                             </li>
                             <li class="flex items-start gap-3">
@@ -149,7 +191,7 @@
                                 <span><strong>সরাসরি কল ও WhatsApp:</strong> <a href="tel:01715672225" class="text-amber-300 font-bold hover:underline">01715-672225</a></span>
                             </li>
                             <li class="flex items-start gap-3">
-                                <i class="fa-solid fa-location-dot text-blue-400 mt-1"></i>
+                                <i class="fa-solid fa-location-dot text-rose-400 mt-1"></i>
                                 <span><strong>ঠিকানা:</strong> ভাই ভাই ট্রেনিং সেন্টার, রুহিয়া, ঠাকুরগাঁও।</span>
                             </li>
                         </ul>
@@ -162,21 +204,21 @@
     <!-- Courses Section -->
     <section id="courses" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
-            <span class="text-blue-600 font-semibold text-sm uppercase tracking-wider">আমাদের প্রশিক্ষণ কার্যক্রম</span>
+            <span class="inline-block bg-indigo-100 text-indigo-700 font-bold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider">আমাদের প্রশিক্ষণ কার্যক্রম</span>
             <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">কোর্সসমূহ ও প্রশিক্ষণের মেয়াদ</h2>
             <p class="text-slate-600 mt-3 text-lg">
                 বর্তমান চাকরির বাজার ও প্রযুক্তির চাহিদা অনুযায়ী আমাদের প্রতিটি কোর্স সাজানো হয়েছে। পছন্দের কোর্সের মেয়াদ অনুযায়ী ফিল্টার করে বিস্তারিত দেখুন।
             </p>
 
             <!-- Duration Filter Buttons -->
-            <div class="inline-flex bg-slate-200/80 p-1.5 rounded-xl mt-6 gap-1">
-                <button onclick="filterCourses('all')" class="filter-btn active px-5 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white shadow transition" data-filter="all">
+            <div class="inline-flex bg-indigo-100/80 p-1.5 rounded-xl mt-6 gap-1 border border-indigo-200">
+                <button onclick="filterCourses('all')" class="filter-btn active px-5 py-2 rounded-lg text-sm font-bold bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow transition" data-filter="all">
                     সকল কোর্স (৬টি)
                 </button>
-                <button onclick="filterCourses('3-month')" class="filter-btn px-5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-white/60 transition" data-filter="3-month">
+                <button onclick="filterCourses('3-month')" class="filter-btn px-5 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-white/80 transition" data-filter="3-month">
                     ৩ মাস মেয়াদী
                 </button>
-                <button onclick="filterCourses('6-month')" class="filter-btn px-5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-white/60 transition" data-filter="6-month">
+                <button onclick="filterCourses('6-month')" class="filter-btn px-5 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-white/80 transition" data-filter="6-month">
                     ৬ মাস মেয়াদী
                 </button>
             </div>
@@ -186,12 +228,12 @@
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="courses-grid">
             
             <!-- Course 1 -->
-            <div class="course-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col" data-duration="6-month">
-                <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-5 text-white flex justify-between items-center">
-                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl">
+            <div class="course-card bg-white rounded-2xl border border-indigo-100 shadow-md hover:shadow-2xl transition transform hover:-translate-y-1 overflow-hidden flex flex-col" data-duration="6-month">
+                <div class="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-700 p-5 text-white flex justify-between items-center">
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center text-2xl">
                         <i class="fa-solid fa-desktop"></i>
                     </div>
-                    <span class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-bold px-3 py-1 rounded-full shadow">
                         <i class="fa-regular fa-clock mr-1"></i> মেয়াদ: ৬ মাস (৭২০ ঘণ্টা)
                     </span>
                 </div>
@@ -199,7 +241,7 @@
                     <h3 class="text-xl font-bold text-slate-900 mb-2">কম্পিউটার অফিস অ্যাপ্লিকেশন</h3>
                     <p class="text-slate-600 text-sm mb-4">সরকারি-বেসরকারি অফিসের দাপ্তরিক কাজ ও কম্পিউটার অপারেটর পদের জন্য সবচেয়ে জনপ্রিয় কোর্স।</p>
                     <div class="space-y-2 text-sm text-slate-700 mb-6 flex-1">
-                        <p class="font-semibold text-slate-900">যা যা শেখানো হয়:</p>
+                        <p class="font-semibold text-indigo-900">যা যা শেখানো হয়:</p>
                         <ul class="space-y-1.5">
                             <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>কম্পিউটার ফান্ডামেন্টাল ও উইন্ডোজ পরিচালনা</li>
                             <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>বাংলা ও ইংরেজি দ্রুত টাইপিং (বিজয় ও অভ্র)</li>
@@ -208,8 +250,8 @@
                         </ul>
                     </div>
                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">যুব উন্নয়ন সনদপ্রাপ্ত</span>
-                        <button onclick="selectCourseAndScroll('কম্পিউটার অফিস অ্যাপ্লিকেশন (৬ মাস)')" class="text-blue-600 hover:text-blue-800 font-semibold text-sm flex items-center gap-1">
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">যুব উন্নয়ন সনদপ্রাপ্ত</span>
+                        <button onclick="selectCourseAndScroll('কম্পিউটার অফিস অ্যাপ্লিকেশন (৬ মাস)')" class="text-indigo-600 hover:text-indigo-800 font-bold text-sm flex items-center gap-1">
                             ভর্তি আবেদন <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -217,12 +259,12 @@
             </div>
 
             <!-- Course 2 -->
-            <div class="course-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col" data-duration="3-month">
-                <div class="bg-gradient-to-r from-emerald-600 to-teal-700 p-5 text-white flex justify-between items-center">
-                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl">
+            <div class="course-card bg-white rounded-2xl border border-emerald-100 shadow-md hover:shadow-2xl transition transform hover:-translate-y-1 overflow-hidden flex flex-col" data-duration="3-month">
+                <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 p-5 text-white flex justify-between items-center">
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center text-2xl">
                         <i class="fa-solid fa-file-word"></i>
                     </div>
-                    <span class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-bold px-3 py-1 rounded-full shadow">
                         <i class="fa-regular fa-clock mr-1"></i> মেয়াদ: ৩ মাস (৩৬০ ঘণ্টা)
                     </span>
                 </div>
@@ -230,7 +272,7 @@
                     <h3 class="text-xl font-bold text-slate-900 mb-2">বেসিক কম্পিউটার ও অফিস ম্যানেজমেন্ট</h3>
                     <p class="text-slate-600 text-sm mb-4">শিক্ষার্থী ও নতুনদের জন্য স্বল্প সময়ে কম্পিউটারের মৌলিক বিষয় ও অফিস প্রোগ্রাম শেখার শর্ট কোর্স।</p>
                     <div class="space-y-2 text-sm text-slate-700 mb-6 flex-1">
-                        <p class="font-semibold text-slate-900">যা যা শেখানো হয়:</p>
+                        <p class="font-semibold text-emerald-900">যা যা শেখানো হয়:</p>
                         <ul class="space-y-1.5">
                             <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>অপারেটিং সিস্টেম ও ফাইল ম্যানেজমেন্ট</li>
                             <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>ডকুমেন্ট তৈরি ও প্রিন্টিং সেটআপ</li>
@@ -239,8 +281,8 @@
                         </ul>
                     </div>
                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">যুব উন্নয়ন সনদপ্রাপ্ত</span>
-                        <button onclick="selectCourseAndScroll('বেসিক কম্পিউটার ও অফিস ম্যানেজমেন্ট (৩ মাস)')" class="text-blue-600 hover:text-blue-800 font-semibold text-sm flex items-center gap-1">
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">যুব উন্নয়ন সনদপ্রাপ্ত</span>
+                        <button onclick="selectCourseAndScroll('বেসিক কম্পিউটার ও অফিস ম্যানেজমেন্ট (৩ মাস)')" class="text-emerald-700 hover:text-emerald-900 font-bold text-sm flex items-center gap-1">
                             ভর্তি আবেদন <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -248,12 +290,12 @@
             </div>
 
             <!-- Course 3 -->
-            <div class="course-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col" data-duration="6-month">
-                <div class="bg-gradient-to-r from-purple-600 to-indigo-700 p-5 text-white flex justify-between items-center">
-                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl">
+            <div class="course-card bg-white rounded-2xl border border-purple-100 shadow-md hover:shadow-2xl transition transform hover:-translate-y-1 overflow-hidden flex flex-col" data-duration="6-month">
+                <div class="bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 p-5 text-white flex justify-between items-center">
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center text-2xl">
                         <i class="fa-solid fa-pen-nib"></i>
                     </div>
-                    <span class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-bold px-3 py-1 rounded-full shadow">
                         <i class="fa-regular fa-clock mr-1"></i> মেয়াদ: ৬ মাস (৭২০ ঘণ্টা)
                     </span>
                 </div>
@@ -261,7 +303,7 @@
                     <h3 class="text-xl font-bold text-slate-900 mb-2">প্রফেশনাল গ্রাফিক ডিজাইন</h3>
                     <p class="text-slate-600 text-sm mb-4">সৃজনশীল ডিজাইন শিখে প্রিন্টিং প্রেস, বিজ্ঞাপনী সংস্থা এবং অনলাইন মার্কেটপ্লেসে ফ্রিল্যান্সিংয়ের সুযোগ।</p>
                     <div class="space-y-2 text-sm text-slate-700 mb-6 flex-1">
-                        <p class="font-semibold text-slate-900">যা যা শেখানো হয়:</p>
+                        <p class="font-semibold text-purple-900">যা যা শেখানো হয়:</p>
                         <ul class="space-y-1.5">
                             <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Adobe Photoshop ও ফটো এডিটিং</li>
                             <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Adobe Illustrator ও ভেক্টর ডিজাইন</li>
@@ -270,8 +312,8 @@
                         </ul>
                     </div>
                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">যুব উন্নয়ন সনদপ্রাপ্ত</span>
-                        <button onclick="selectCourseAndScroll('প্রফেশনাল গ্রাফিক ডিজাইন (৬ মাস)')" class="text-blue-600 hover:text-blue-800 font-semibold text-sm flex items-center gap-1">
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">যুব উন্নয়ন সনদপ্রাপ্ত</span>
+                        <button onclick="selectCourseAndScroll('প্রফেশনাল গ্রাফিক ডিজাইন (৬ মাস)')" class="text-purple-700 hover:text-purple-900 font-bold text-sm flex items-center gap-1">
                             ভর্তি আবেদন <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -279,12 +321,12 @@
             </div>
 
             <!-- Course 4 -->
-            <div class="course-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col" data-duration="6-month">
-                <div class="bg-gradient-to-r from-cyan-600 to-blue-700 p-5 text-white flex justify-between items-center">
-                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl">
+            <div class="course-card bg-white rounded-2xl border border-cyan-100 shadow-md hover:shadow-2xl transition transform hover:-translate-y-1 overflow-hidden flex flex-col" data-duration="6-month">
+                <div class="bg-gradient-to-r from-cyan-600 via-sky-600 to-blue-700 p-5 text-white flex justify-between items-center">
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center text-2xl">
                         <i class="fa-solid fa-code"></i>
                     </div>
-                    <span class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-bold px-3 py-1 rounded-full shadow">
                         <i class="fa-regular fa-clock mr-1"></i> মেয়াদ: ৬ মাস (৭২০ ঘণ্টা)
                     </span>
                 </div>
@@ -292,7 +334,7 @@
                     <h3 class="text-xl font-bold text-slate-900 mb-2">ওয়েব ডিজাইন ও ডেভেলপমেন্ট</h3>
                     <p class="text-slate-600 text-sm mb-4">আধুনিক ওয়েবসাইট তৈরি ও কাস্টমাইজেশন শিখে আইটি ফার্ম ও ফ্রিল্যান্সিং ক্যারিয়ার গড়ার কোর্স।</p>
                     <div class="space-y-2 text-sm text-slate-700 mb-6 flex-1">
-                        <p class="font-semibold text-slate-900">যা যা শেখানো হয়:</p>
+                        <p class="font-semibold text-sky-900">যা যা শেখানো হয়:</p>
                         <ul class="space-y-1.5">
                             <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>HTML5, CSS3 ও রেসপন্সিভ ওয়েব ডিজাইন</li>
                             <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Bootstrap / Tailwind CSS ফ্রেমওয়ার্ক</li>
@@ -301,8 +343,8 @@
                         </ul>
                     </div>
                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">যুব উন্নয়ন সনদপ্রাপ্ত</span>
-                        <button onclick="selectCourseAndScroll('ওয়েব ডিজাইন ও ডেভেলপমেন্ট (৬ মাস)')" class="text-blue-600 hover:text-blue-800 font-semibold text-sm flex items-center gap-1">
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">যুব উন্নয়ন সনদপ্রাপ্ত</span>
+                        <button onclick="selectCourseAndScroll('ওয়েব ডিজাইন ও ডেভেলপমেন্ট (৬ মাস)')" class="text-sky-700 hover:text-sky-900 font-bold text-sm flex items-center gap-1">
                             ভর্তি আবেদন <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -310,12 +352,12 @@
             </div>
 
             <!-- Course 5 -->
-            <div class="course-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col" data-duration="3-month">
-                <div class="bg-gradient-to-r from-orange-600 to-red-600 p-5 text-white flex justify-between items-center">
-                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl">
+            <div class="course-card bg-white rounded-2xl border border-orange-100 shadow-md hover:shadow-2xl transition transform hover:-translate-y-1 overflow-hidden flex flex-col" data-duration="3-month">
+                <div class="bg-gradient-to-r from-amber-500 via-orange-600 to-rose-600 p-5 text-white flex justify-between items-center">
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center text-2xl">
                         <i class="fa-solid fa-bullhorn"></i>
                     </div>
-                    <span class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                    <span class="bg-slate-950 text-amber-300 text-xs font-bold px-3 py-1 rounded-full shadow">
                         <i class="fa-regular fa-clock mr-1"></i> মেয়াদ: ৩ মাস (৩৬০ ঘণ্টা)
                     </span>
                 </div>
@@ -323,7 +365,7 @@
                     <h3 class="text-xl font-bold text-slate-900 mb-2">ডিজিটাল মার্কেটিং ও ফ্রিল্যান্সিং</h3>
                     <p class="text-slate-600 text-sm mb-4">ঘরে বসে অনলাইন আয়ের লক্ষ্যে সোশ্যাল মিডিয়া মার্কেটিং ও ফ্রিল্যান্সিং মার্কেটপ্লেস গাইডলাইন।</p>
                     <div class="space-y-2 text-sm text-slate-700 mb-6 flex-1">
-                        <p class="font-semibold text-slate-900">যা যা শেখানো হয়:</p>
+                        <p class="font-semibold text-orange-900">যা যা শেখানো হয়:</p>
                         <ul class="space-y-1.5">
                             <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Facebook ও YouTube মার্কেটিং</li>
                             <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>সার্চ ইঞ্জিন অপটিমাইজেশন (SEO) বেসিক</li>
@@ -332,8 +374,8 @@
                         </ul>
                     </div>
                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">যুব উন্নয়ন সনদপ্রাপ্ত</span>
-                        <button onclick="selectCourseAndScroll('ডিজিটাল মার্কেটিং ও ফ্রিল্যান্সিং (৩ মাস)')" class="text-blue-600 hover:text-blue-800 font-semibold text-sm flex items-center gap-1">
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">যুব উন্নয়ন সনদপ্রাপ্ত</span>
+                        <button onclick="selectCourseAndScroll('ডিজিটাল মার্কেটিং ও ফ্রিল্যান্সিং (৩ মাস)')" class="text-orange-700 hover:text-orange-900 font-bold text-sm flex items-center gap-1">
                             ভর্তি আবেদন <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -341,12 +383,12 @@
             </div>
 
             <!-- Course 6 -->
-            <div class="course-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col" data-duration="3-month">
-                <div class="bg-gradient-to-r from-slate-700 to-slate-900 p-5 text-white flex justify-between items-center">
-                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl">
+            <div class="course-card bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-2xl transition transform hover:-translate-y-1 overflow-hidden flex flex-col" data-duration="3-month">
+                <div class="bg-gradient-to-r from-slate-800 via-indigo-950 to-slate-900 p-5 text-white flex justify-between items-center">
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center text-2xl">
                         <i class="fa-solid fa-screwdriver-wrench"></i>
                     </div>
-                    <span class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                    <span class="bg-amber-400 text-slate-950 text-xs font-bold px-3 py-1 rounded-full shadow">
                         <i class="fa-regular fa-clock mr-1"></i> মেয়াদ: ৩ মাস (৩৬০ ঘণ্টা)
                     </span>
                 </div>
@@ -363,8 +405,8 @@
                         </ul>
                     </div>
                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">যুব উন্নয়ন সনদপ্রাপ্ত</span>
-                        <button onclick="selectCourseAndScroll('হার্ডওয়্যার ও ট্রাবলশুটিং (৩ মাস)')" class="text-blue-600 hover:text-blue-800 font-semibold text-sm flex items-center gap-1">
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">যুব উন্নয়ন সনদপ্রাপ্ত</span>
+                        <button onclick="selectCourseAndScroll('হার্ডওয়্যার ও ট্রাবলশুটিং (৩ মাস)')" class="text-indigo-700 hover:text-indigo-900 font-bold text-sm flex items-center gap-1">
                             ভর্তি আবেদন <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -375,10 +417,10 @@
     </section>
 
     <!-- Trust & Real Training Gallery Section -->
-    <section id="gallery" class="py-16 lg:py-24 bg-white border-t border-slate-100">
+    <section id="gallery" class="py-16 lg:py-24 bg-gradient-to-b from-indigo-50/70 via-white to-emerald-50/70 border-t border-indigo-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider">আমাদের কার্যক্রম ও বিশ্বাসযোগ্যতা</span>
+                <span class="inline-block bg-emerald-100 text-emerald-800 font-bold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider">আমাদের কার্যক্রম ও বিশ্বাসযোগ্যতা</span>
                 <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">বাস্তব প্রশিক্ষণ ও পরীক্ষার খণ্ডচিত্র</h2>
                 <p class="text-slate-600 mt-3 text-lg">
                     ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারে নিয়মিত প্র্যাকটিক্যাল ক্লাস, হাতে-কলমে প্রশিক্ষণ এবং সরকারি সনদের জন্য মূল্যায়ন পরীক্ষার বাস্তব চিত্র।
@@ -387,36 +429,36 @@
 
             <div class="grid md:grid-cols-3 gap-8">
                 <!-- Photo 1 -->
-                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition group">
+                <div class="bg-white rounded-2xl overflow-hidden border-2 border-indigo-100 shadow-lg hover:shadow-2xl transition group">
                     <div class="h-64 overflow-hidden">
                         <img src="training1.jpeg" alt="বাস্তব কম্পিউটার ল্যাব প্রশিক্ষণ" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     </div>
                     <div class="p-6">
-                        <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-2">বাস্তব ট্রেনিং</span>
+                        <span class="inline-block bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-2">বাস্তব ট্রেনিং</span>
                         <h3 class="text-xl font-bold text-slate-900 mb-1">নিয়মিত কম্পিউটার ল্যাব ক্লাস</h3>
                         <p class="text-sm text-slate-600">প্রতিটি শিক্ষার্থীর জন্য আলাদা কম্পিউটারের মাধ্যমে নিয়মিত ব্যবহারিক ক্লাস পরিচালিত হয়।</p>
                     </div>
                 </div>
 
                 <!-- Photo 2 -->
-                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition group">
+                <div class="bg-white rounded-2xl overflow-hidden border-2 border-emerald-100 shadow-lg hover:shadow-2xl transition group">
                     <div class="h-64 overflow-hidden">
                         <img src="practical.jpeg" alt="হাতে-কলমে প্র্যাকটিক্যাল প্রশিক্ষণ" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     </div>
                     <div class="p-6">
-                        <span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-2">প্র্যাকটিক্যাল হাতে-কলমে</span>
+                        <span class="inline-block bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-2">প্র্যাকটিক্যাল হাতে-কলমে</span>
                         <h3 class="text-xl font-bold text-slate-900 mb-1">হাতে-কলমে নিবিড় তত্ত্বাবধান</h3>
                         <p class="text-sm text-slate-600">পরিচালক ও প্রশিক্ষকের সরাসরি তত্ত্বাবধানে প্রতিটি শিক্ষার্থীকে যত্নসহকারে হাতে-কলমে কাজ শেখানো হয়।</p>
                     </div>
                 </div>
 
                 <!-- Photo 3 -->
-                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition group">
+                <div class="bg-white rounded-2xl overflow-hidden border-2 border-amber-200 shadow-lg hover:shadow-2xl transition group">
                     <div class="h-64 overflow-hidden">
                         <img src="exam.jpeg" alt="সরকারি সনদ মূল্যায়ন পরীক্ষা" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     </div>
                     <div class="p-6">
-                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">মূল্যায়ন পরীক্ষা</span>
+                        <span class="inline-block bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 text-xs font-bold px-3 py-1 rounded-full mb-2">মূল্যায়ন পরীক্ষা</span>
                         <h3 class="text-xl font-bold text-slate-900 mb-1">যুব উন্নয়ন সনদ মূল্যায়ন পরীক্ষা</h3>
                         <p class="text-sm text-slate-600">কোর্স শেষে সুশৃঙ্খল পরিবেশে লিখিত ও ব্যবহারিক পরীক্ষার মাধ্যমে সরকারি সনদ প্রদান করা হয়।</p>
                     </div>
@@ -426,11 +468,11 @@
     </section>
 
     <!-- Government Certificate Highlight Section -->
-    <section id="certificate" class="bg-emerald-950 text-white py-16 lg:py-24">
+    <section id="certificate" class="bg-gradient-to-br from-emerald-950 via-teal-950 to-indigo-950 text-white py-16 lg:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 bg-amber-500/20 text-amber-300 px-4 py-1.5 rounded-full text-sm font-semibold border border-amber-400/30">
+                    <div class="inline-flex items-center gap-2 bg-amber-500/20 text-amber-300 px-4 py-1.5 rounded-full text-sm font-bold border border-amber-400/40">
                         <i class="fa-solid fa-stamp"></i> সরকারি অনুমোদন ও সনদ
                     </div>
                     <h2 class="text-3xl sm:text-4xl font-bold leading-tight">
@@ -440,26 +482,26 @@
                         <strong>ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</strong> (ভাই ভাই ট্রেনিং সেন্টার, রুহিয়া, ঠাকুরগাঁও)-এ প্রতিটি কোর্স সফলভাবে সম্পন্ন করার পর সরকারিভাবে নির্ধারিত মূল্যায়ন পরীক্ষার মাধ্যমে <strong>যুব উন্নয়ন অধিদপ্তরের সরকারি সার্টিফিকেট</strong> প্রদান করা হয়।
                     </p>
                     <div class="grid sm:grid-cols-2 gap-4 pt-2">
-                        <div class="bg-emerald-900/60 border border-emerald-800 p-4 rounded-xl">
+                        <div class="bg-white/10 backdrop-blur-sm border border-amber-400/30 p-4 rounded-xl">
                             <h4 class="font-bold text-amber-300 flex items-center gap-2 mb-1">
                                 <i class="fa-solid fa-briefcase"></i> সরকারি ও বেসরকারি চাকরি
                             </h4>
-                            <p class="text-sm text-emerald-100/80">কম্পিউটার অপারেটর, অফিস সহকারী ও ডাটা এন্ট্রি পদের আবেদনে এই সরকারি সনদ সম্পূর্ণ গ্রহণযোগ্য।</p>
+                            <p class="text-sm text-emerald-100/85">কম্পিউটার অপারেটর, অফিস সহকারী ও ডাটা এন্ট্রি পদের আবেদনে এই সরকারি সনদ সম্পূর্ণ গ্রহণযোগ্য।</p>
                         </div>
-                        <div class="bg-emerald-900/60 border border-emerald-800 p-4 rounded-xl">
-                            <h4 class="font-bold text-amber-300 flex items-center gap-2 mb-1">
+                        <div class="bg-white/10 backdrop-blur-sm border border-cyan-400/30 p-4 rounded-xl">
+                            <h4 class="font-bold text-cyan-300 flex items-center gap-2 mb-1">
                                 <i class="fa-solid fa-globe"></i> অনলাইন ভেরিফিকেশন ও বিদেশ যাত্রা
                             </h4>
-                            <p class="text-sm text-emerald-100/80">সনদে রেজিস্ট্রেশন ও রোল নম্বর থাকায় দেশে ও বিদেশে দক্ষতার প্রমাণপত্র হিসেবে এটি সমাদৃত।</p>
+                            <p class="text-sm text-emerald-100/85">সনদে রেজিস্ট্রেশন ও রোল নম্বর থাকায় দেশে ও বিদেশে দক্ষতার প্রমাণপত্র হিসেবে এটি সমাদৃত।</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Sample Certificate Card -->
                 <div class="lg:col-span-5">
-                    <div class="bg-amber-50 text-slate-900 p-6 sm:p-8 rounded-2xl border-8 border-double border-amber-600 shadow-2xl relative">
+                    <div class="bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 text-slate-900 p-6 sm:p-8 rounded-2xl border-8 border-double border-amber-600 shadow-2xl relative">
                         <div class="text-center space-y-2 border-b-2 border-amber-300 pb-4">
-                            <div class="w-14 h-14 mx-auto bg-emerald-700 text-white rounded-full flex items-center justify-center text-2xl">
+                            <div class="w-14 h-14 mx-auto bg-gradient-to-br from-emerald-700 to-teal-800 text-white rounded-full flex items-center justify-center text-2xl shadow">
                                 <i class="fa-solid fa-award"></i>
                             </div>
                             <p class="text-xs font-bold text-emerald-800 uppercase tracking-widest">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
@@ -468,7 +510,7 @@
                         </div>
                         <div class="py-5 text-center space-y-3 text-sm text-slate-700">
                             <p>এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, শিক্ষার্থী সফলভাবে <strong>ভাই ভাই ট্রেনিং সেন্টার, রুহিয়া, ঠাকুরগাঁও</strong> হতে নির্ধারিত মেয়াদের কম্পিউটার প্রশিক্ষণ কোর্স সম্পন্ন করেছেন।</p>
-                            <div class="bg-amber-100/80 rounded-lg p-3 text-xs font-semibold text-amber-900">
+                            <div class="bg-amber-200/60 border border-amber-300 rounded-lg p-3 text-xs font-bold text-amber-950">
                                 কোর্স: কম্পিউটার অফিস অ্যাপ্লিকেশন / আইটি প্রশিক্ষণ<br>
                                 সনদ প্রদানকারী: যুব উন্নয়ন অধিদপ্তর
                             </div>
@@ -493,12 +535,13 @@
     </section>
 
     <!-- Online Admission & Contact Section -->
-    <section id="admission" class="py-16 lg:py-24 bg-slate-100">
+    <section id="admission" class="py-16 lg:py-24 bg-gradient-to-br from-indigo-100/80 via-slate-100 to-emerald-100/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-10">
                 
                 <!-- Admission Form -->
-                <div class="lg:col-span-7 bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10">
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-xl border border-indigo-100 p-6 sm:p-10">
+                    <div class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-2">সরাসরি ভর্তি ফরম</div>
                     <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">অনলাইন ভর্তি আবেদন ফরম</h2>
                     <p class="text-slate-600 mt-1 mb-6">নিচের তথ্যগুলো পূরণ করে বাটনে ক্লিক করলে আপনার আবেদনটি সরাসরি আমাদের অফিসিয়াল WhatsApp-এ চলে যাবে।</p>
 
@@ -506,18 +549,18 @@
                         <div class="grid sm:grid-cols-2 gap-5">
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর পূর্ণ নাম *</label>
-                                <input type="text" id="student-name" required placeholder="যেমন: মোঃ তানভীর আহমেদ" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                                <input type="text" id="student-name" required placeholder="যেমন: মোঃ তানভীর আহমেদ" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
                             </div>
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-1">মোবাইল নম্বর *</label>
-                                <input type="tel" id="student-phone" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                                <input type="tel" id="student-phone" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
                             </div>
                         </div>
 
                         <div class="grid sm:grid-cols-2 gap-5">
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-1">পছন্দের কোর্স ও মেয়াদ *</label>
-                                <select id="selected-course" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white">
+                                <select id="selected-course" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white">
                                     <option value="">-- কোর্স নির্বাচন করুন --</option>
                                     <option value="কম্পিউটার অফিস অ্যাপ্লিকেশন (৬ মাস)">কম্পিউটার অফিস অ্যাপ্লিকেশন (৬ মাস)</option>
                                     <option value="বেসিক কম্পিউটার ও অফিস ম্যানেজমেন্ট (৩ মাস)">বেসিক কম্পিউটার ও অফিস ম্যানেজমেন্ট (৩ মাস)</option>
@@ -529,7 +572,7 @@
                             </div>
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-1">শিক্ষাগত যোগ্যতা *</label>
-                                <select id="education" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white">
+                                <select id="education" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white">
                                     <option value="অষ্টম / জেএসসি">অষ্টম / জেএসসি</option>
                                     <option value="এসএসসি / সমমান" selected>এসএসসি / সমমান</option>
                                     <option value="এইচএসসি / সমমান">এইচএসসি / সমমান</option>
@@ -540,10 +583,10 @@
 
                         <div>
                             <label class="block text-sm font-semibold text-slate-700 mb-1">বর্তমান ঠিকানা *</label>
-                            <input type="text" id="student-address" required placeholder="গ্রাম/মহল্লা, ইউনিয়ন, রুহিয়া, ঠাকুরগাঁও" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                            <input type="text" id="student-address" required placeholder="গ্রাম/মহল্লা, ইউনিয়ন, রুহিয়া, ঠাকুরগাঁও" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
                         </div>
 
-                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl shadow-md transition text-lg flex items-center justify-center gap-2">
+                        <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 via-green-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-600/30 transition text-lg flex items-center justify-center gap-2">
                             <i class="fa-brands fa-whatsapp text-2xl"></i> আবেদন তথ্য WhatsApp-এ পাঠান
                         </button>
                     </form>
@@ -563,9 +606,9 @@
 
                 <!-- Contact Info Card -->
                 <div id="contact" class="lg:col-span-5 space-y-6">
-                    <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md">
-                        <h3 class="text-2xl font-bold mb-2">সরাসরি যোগাযোগের ঠিকানা</h3>
-                        <p class="text-slate-400 text-sm mb-6">ভর্তি সংক্রান্ত যেকোনো তথ্যের জন্য সরাসরি আমাদের অফিসে আসুন অথবা ফোন/WhatsApp করুন।</p>
+                    <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-950 text-white rounded-2xl p-6 sm:p-8 shadow-xl border border-indigo-500/30">
+                        <h3 class="text-2xl font-bold text-amber-300 mb-2">সরাসরি যোগাযোগের ঠিকানা</h3>
+                        <p class="text-slate-300 text-sm mb-6">ভর্তি সংক্রান্ত যেকোনো তথ্যের জন্য সরাসরি আমাদের অফিসে আসুন অথবা ফোন/WhatsApp করুন।</p>
 
                         <div class="space-y-5">
                             <div class="flex items-start gap-4">
@@ -573,12 +616,12 @@
                                 <div>
                                     <h4 class="font-semibold text-amber-300">পরিচালনায়</h4>
                                     <p class="text-white font-bold text-base">মোঃ জাহাঙ্গীর হোসেন (এম.এ)</p>
-                                    <p class="text-slate-400 text-xs">পরিচালক, ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</p>
+                                    <p class="text-slate-300 text-xs">পরিচালক, ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</p>
                                 </div>
                             </div>
 
                             <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-lg shrink-0">
                                     <i class="fa-solid fa-location-dot"></i>
                                 </div>
                                 <div>
@@ -588,7 +631,7 @@
                             </div>
 
                             <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-amber-600/20 text-amber-400 flex items-center justify-center text-lg shrink-0">
+                                <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg shrink-0">
                                     <i class="fa-solid fa-phone"></i>
                                 </div>
                                 <div>
@@ -600,7 +643,7 @@
                             </div>
 
                             <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-green-600/20 text-green-400 flex items-center justify-center text-xl shrink-0">
+                                <div class="w-11 h-11 rounded-xl bg-green-500/20 text-green-300 flex items-center justify-center text-xl shrink-0">
                                     <i class="fa-brands fa-whatsapp"></i>
                                 </div>
                                 <div>
@@ -612,7 +655,7 @@
                             </div>
 
                             <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center text-lg shrink-0">
+                                <div class="w-11 h-11 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center text-lg shrink-0">
                                     <i class="fa-solid fa-calendar-check"></i>
                                 </div>
                                 <div>
@@ -624,14 +667,14 @@
                     </div>
 
                     <!-- Admission Requirements Box -->
-                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                    <div class="bg-white rounded-2xl p-6 border border-indigo-100 shadow-md">
                         <h4 class="font-bold text-slate-900 flex items-center gap-2 mb-3">
-                            <i class="fa-solid fa-file-lines text-blue-600"></i> ভর্তির প্রয়োজনীয় কাগজপত্র
+                            <i class="fa-solid fa-file-lines text-indigo-600"></i> ভর্তির প্রয়োজনীয় কাগজপত্র
                         </h4>
                         <ul class="space-y-2 text-sm text-slate-700">
-                            <li><i class="fa-solid fa-angle-right text-blue-600 mr-2"></i>পাসপোর্ট সাইজের রঙিন ছবি (২ কপি)</li>
-                            <li><i class="fa-solid fa-angle-right text-blue-600 mr-2"></i>জাতীয় পরিচয়পত্র অথবা জন্ম নিবন্ধনের ফটোকপি</li>
-                            <li><i class="fa-solid fa-angle-right text-blue-600 mr-2"></i>সর্বশেষ শিক্ষাগত যোগ্যতার সনদ/মার্কশিটের ফটোকপি</li>
+                            <li><i class="fa-solid fa-angle-right text-indigo-600 mr-2"></i>পাসপোর্ট সাইজের রঙিন ছবি (২ কপি)</li>
+                            <li><i class="fa-solid fa-angle-right text-indigo-600 mr-2"></i>জাতীয় পরিচয়পত্র অথবা জন্ম নিবন্ধনের ফটোকপি</li>
+                            <li><i class="fa-solid fa-angle-right text-indigo-600 mr-2"></i>সর্বশেষ শিক্ষাগত যোগ্যতার সনদ/মার্কশিটের ফটোকপি</li>
                         </ul>
                     </div>
                 </div>
@@ -641,18 +684,18 @@
     </section>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/8801715672225?text=আসসালামু%20আলাইকুম,%20ভাই%20ভাই%20কম্পিউটার%20ট্রেনিং%20সেন্টারে%20ভর্তি%20সম্পর্কে%20জানতে%20চাই।" target="_blank" aria-label="WhatsApp-এ যোগাযোগ করুন" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center text-3xl transition transform hover:scale-110">
+    <a href="https://wa.me/8801715672225?text=আসসালামু%20আলাইকুম,%20ভাই%20ভাই%20কম্পিউটার%20ট্রেনিং%20সেন্টারে%20ভর্তি%20সম্পর্কে%20জানতে%20চাই।" target="_blank" aria-label="WhatsApp-এ যোগাযোগ করুন" class="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl transition transform hover:scale-110">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
+    <footer class="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 text-slate-300 py-10 border-t border-indigo-500/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
             <div>
-                <h3 class="text-white font-bold text-lg">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</h3>
+                <h3 class="text-amber-300 font-bold text-lg">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</h3>
                 <p class="text-sm">পরিচালনায়: মোঃ জাহাঙ্গীর হোসেন (এম.এ) | রুহিয়া, ঠাকুরগাঁও | মোবাইল ও WhatsApp: 01715-672225</p>
             </div>
-            <div class="text-sm">
+            <div class="text-sm text-slate-400">
                 &copy; ২০২৬ ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার। সর্বস্বত্ব সংরক্ষিত।
             </div>
         </div>
@@ -674,10 +717,10 @@
 
             buttons.forEach(btn => {
                 if (btn.dataset.filter === duration) {
-                    btn.classList.add('bg-blue-600', 'text-white', 'shadow');
+                    btn.classList.add('bg-gradient-to-r', 'from-indigo-600', 'to-blue-600', 'text-white', 'shadow');
                     btn.classList.remove('text-slate-700');
                 } else {
-                    btn.classList.remove('bg-blue-600', 'text-white', 'shadow');
+                    btn.classList.remove('bg-gradient-to-r', 'from-indigo-600', 'to-blue-600', 'text-white', 'shadow');
                     btn.classList.add('text-slate-700');
                 }
             });
