@@ -16,12 +16,21 @@
             background-image: radial-gradient(#1e293b 1px, transparent 1px);
             background-size: 24px 24px;
         }
+        .victory-banner {
+            background: linear-gradient(90deg, #006a4e 0%, #005a42 40%, #f42a41 50%, #005a42 60%, #006a4e 100%);
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
-    <!-- Top Notice Bar -->
-    <div class="bg-emerald-700 text-white text-sm py-2 px-4 text-center font-medium">
+    <!-- Victory Day Greeting Banner -->
+    <div class="victory-banner text-white text-sm sm:text-base py-2.5 px-4 text-center font-semibold shadow-sm">
+        <span class="inline-block bg-white/20 px-2.5 py-0.5 rounded-full text-xs mr-2">🇧🇩 ১৬ই ডিসেম্বর</span>
+        ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারের পক্ষ থেকে সকলকে <strong>মহান বিজয় দিবসের আন্তরিক শুভেচ্ছা ও অভিনন্দন!</strong>
+    </div>
+
+    <!-- Government Approval Notice Bar -->
+    <div class="bg-emerald-900 text-emerald-100 text-xs sm:text-sm py-1.5 px-4 text-center font-medium border-b border-emerald-800">
         <i class="fa-solid fa-certificate text-amber-300 mr-1.5"></i>
         গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের <strong>যুব উন্নয়ন অধিদপ্তর</strong> কর্তৃক অনুমোদিত ও সরকারি সনদ প্রদানকারী প্রতিষ্ঠান — নতুন সেশনে ভর্তি চলছে!
     </div>
@@ -32,11 +41,9 @@
             <div class="flex justify-between items-center h-20">
                 <!-- Logo & Brand Name -->
                 <a href="#" class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-600 flex items-center justify-center text-white text-2xl shadow-md">
-                        <i class="fa-solid fa-laptop-code"></i>
-                    </div>
+                    <img src="logo.jpeg" alt="ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার লোগো" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-emerald-600 shadow-md shrink-0">
                     <div>
-                        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</h1>
+                        <h1 class="text-lg sm:text-2xl font-bold text-slate-900 leading-tight">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</h1>
                         <p class="text-xs sm:text-sm text-emerald-700 font-medium flex items-center gap-1">
                             <i class="fa-solid fa-location-dot"></i> ভাই ভাই ট্রেনিং সেন্টার, রুহিয়া, ঠাকুরগাঁও
                         </p>
@@ -47,8 +54,8 @@
                 <nav class="hidden md:flex items-center space-x-6 font-medium text-slate-700">
                     <a href="#home" class="hover:text-blue-600 transition">হোম</a>
                     <a href="#courses" class="hover:text-blue-600 transition">কোর্সসমূহ</a>
+                    <a href="#gallery" class="hover:text-blue-600 transition">প্রশিক্ষণ চিত্র</a>
                     <a href="#certificate" class="hover:text-blue-600 transition">সরকারি সনদ</a>
-                    <a href="#features" class="hover:text-blue-600 transition">বৈশিষ্ট্য</a>
                     <a href="#contact" class="hover:text-blue-600 transition">যোগাযোগ</a>
                     <a href="#admission" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-semibold shadow-sm transition">
                         অনলাইন ভর্তি
@@ -66,8 +73,8 @@
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
             <a href="#home" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-medium">হোম</a>
             <a href="#courses" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-medium">কোর্সসমূহ</a>
+            <a href="#gallery" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-medium">প্রশিক্ষণ চিত্র</a>
             <a href="#certificate" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-medium">সরকারি সনদ</a>
-            <a href="#features" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-medium">বৈশিষ্ট্য</a>
             <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-medium">যোগাযোগ</a>
             <a href="#admission" class="block text-center bg-blue-600 text-white py-2.5 rounded-lg font-semibold mt-2">অনলাইন ভর্তি</a>
         </div>
@@ -122,11 +129,13 @@
                                 <span class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">প্রতিষ্ঠানের তথ্য</span>
                                 <h3 class="text-xl font-bold text-white">ভাই ভাই ট্রেনিং সেন্টার</h3>
                             </div>
-                            <div class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </div>
+                            <img src="logo.jpeg" alt="মোঃ জাহাঙ্গীর হোসেন" class="w-14 h-14 rounded-full object-cover border-2 border-amber-400">
                         </div>
                         <ul class="space-y-4 text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-user-tie text-amber-400 mt-1"></i>
+                                <span><strong>পরিচালনায়:</strong> মোঃ জাহাঙ্গীর হোসেন (এম.এ)</span>
+                            </li>
                             <li class="flex items-start gap-3">
                                 <i class="fa-solid fa-check-circle text-emerald-400 mt-1"></i>
                                 <span><strong>সনদ কর্তৃপক্ষ:</strong> যুব উন্নয়ন অধিদপ্তর (সরকারি সনদ যা দেশে ও বিদেশে সরকারি-বেসরকারি চাকরিতে গ্রহণযোগ্য)।</span>
@@ -365,6 +374,57 @@
         </div>
     </section>
 
+    <!-- Trust & Real Training Gallery Section -->
+    <section id="gallery" class="py-16 lg:py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider">আমাদের কার্যক্রম ও বিশ্বাসযোগ্যতা</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">বাস্তব প্রশিক্ষণ ও পরীক্ষার খণ্ডচিত্র</h2>
+                <p class="text-slate-600 mt-3 text-lg">
+                    ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারে নিয়মিত প্র্যাকটিক্যাল ক্লাস, হাতে-কলমে প্রশিক্ষণ এবং সরকারি সনদের জন্য মূল্যায়ন পরীক্ষার বাস্তব চিত্র।
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Photo 1 -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="training1.jpeg" alt="বাস্তব কম্পিউটার ল্যাব প্রশিক্ষণ" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-2">বাস্তব ট্রেনিং</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">নিয়মিত কম্পিউটার ল্যাব ক্লাস</h3>
+                        <p class="text-sm text-slate-600">প্রতিটি শিক্ষার্থীর জন্য আলাদা কম্পিউটারের মাধ্যমে নিয়মিত ব্যবহারিক ক্লাস পরিচালিত হয়।</p>
+                    </div>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="practical.jpeg" alt="হাতে-কলমে প্র্যাকটিক্যাল প্রশিক্ষণ" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-2">প্র্যাকটিক্যাল হাতে-কলমে</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">হাতে-কলমে নিবিড় তত্ত্বাবধান</h3>
+                        <p class="text-sm text-slate-600">পরিচালক ও প্রশিক্ষকের সরাসরি তত্ত্বাবধানে প্রতিটি শিক্ষার্থীকে যত্নসহকারে হাতে-কলমে কাজ শেখানো হয়।</p>
+                    </div>
+                </div>
+
+                <!-- Photo 3 -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="exam.jpeg" alt="সরকারি সনদ মূল্যায়ন পরীক্ষা" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">মূল্যায়ন পরীক্ষা</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">যুব উন্নয়ন সনদ মূল্যায়ন পরীক্ষা</h3>
+                        <p class="text-sm text-slate-600">কোর্স শেষে সুশৃঙ্খল পরিবেশে লিখিত ও ব্যবহারিক পরীক্ষার মাধ্যমে সরকারি সনদ প্রদান করা হয়।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Government Certificate Highlight Section -->
     <section id="certificate" class="bg-emerald-950 text-white py-16 lg:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -416,7 +476,7 @@
                         <div class="flex justify-between items-end pt-4 border-t border-amber-200 text-xs text-slate-600">
                             <div>
                                 <div class="w-20 border-b border-slate-400 mb-1"></div>
-                                <span>প্রশিক্ষণ কেন্দ্র প্রধান</span>
+                                <span>মোঃ জাহাঙ্গীর হোসেন (এম.এ)<br>পরিচালক</span>
                             </div>
                             <div class="w-12 h-12 rounded-full border-2 border-amber-600 flex items-center justify-center text-[10px] font-bold text-amber-700 text-center leading-tight">
                                 সরকারি<br>সনদ
@@ -427,50 +487,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Choose Us / Features -->
-    <section id="features" class="py-16 lg:py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-3xl font-bold text-slate-900">কেন ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারে ভর্তি হবেন?</h2>
-                <p class="text-slate-600 mt-2">রুহিয়া, ঠাকুরগাঁও অঞ্চলের শিক্ষার্থীদের মানসম্মত আইটি প্রশিক্ষণ নিশ্চিত করতে আমাদের বিশেষ সুবিধাসমূহ</p>
-            </div>
-
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition">
-                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-computer"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">আধুনিক কম্পিউটার ল্যাব</h3>
-                    <p class="text-sm text-slate-600">প্রতিটি শিক্ষার্থীর জন্য আলাদা পিসি ও সার্বক্ষণিক বিদ্যুৎ ব্যাকআপের সুব্যবস্থা রয়েছে।</p>
-                </div>
-
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-chalkboard-user"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">দক্ষ ও যত্নশীল প্রশিক্ষক</h3>
-                    <p class="text-sm text-slate-600">দুর্বল শিক্ষার্থীদের জন্য অতিরিক্ত প্র্যাকটিস ক্লাস ও সহজ ভাষায় হাতে-কলমে পাঠদান।</p>
-                </div>
-
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-amber-200 transition">
-                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-clock"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">সুবিধাজনক ক্লাস শিডিউল</h3>
-                    <p class="text-sm text-slate-600">স্কুল-কলেজের শিক্ষার্থী ও চাকরিজীবীদের জন্য সকাল ও বিকেলে আলাদা ব্যাচের সুবিধা।</p>
-                </div>
-
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-purple-200 transition">
-                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-hand-holding-dollar"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">স্বল্প ও কিস্তিতে কোর্স ফি</h3>
-                    <p class="text-sm text-slate-600">সকল শ্রেণির শিক্ষার্থীর নাগালের মধ্যে কোর্স ফি এবং সহজ কিস্তিতে পরিশোধের সুযোগ।</p>
                 </div>
             </div>
         </div>
@@ -553,12 +569,11 @@
 
                         <div class="space-y-5">
                             <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center text-lg shrink-0">
-                                    <i class="fa-solid fa-building"></i>
-                                </div>
+                                <img src="logo.jpeg" alt="মোঃ জাহাঙ্গীর হোসেন" class="w-12 h-12 rounded-full object-cover border-2 border-amber-400 shrink-0">
                                 <div>
-                                    <h4 class="font-semibold text-white">প্রতিষ্ঠানের নাম</h4>
-                                    <p class="text-slate-300 text-sm">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার<br>(ভাই ভাই ট্রেনিং সেন্টার)</p>
+                                    <h4 class="font-semibold text-amber-300">পরিচালনায়</h4>
+                                    <p class="text-white font-bold text-base">মোঃ জাহাঙ্গীর হোসেন (এম.এ)</p>
+                                    <p class="text-slate-400 text-xs">পরিচালক, ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</p>
                                 </div>
                             </div>
 
@@ -568,7 +583,7 @@
                                 </div>
                                 <div>
                                     <h4 class="font-semibold text-white">অফিস ঠিকানা</h4>
-                                    <p class="text-slate-300 text-sm">রুহিয়া, ঠাকুরগাঁও সদর, ঠাকুরগাঁও।</p>
+                                    <p class="text-slate-300 text-sm">ভাই ভাই ট্রেনিং সেন্টার, রুহিয়া, ঠাকুরগাঁও।</p>
                                 </div>
                             </div>
 
@@ -635,7 +650,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
             <div>
                 <h3 class="text-white font-bold text-lg">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</h3>
-                <p class="text-sm">ভাই ভাই ট্রেনিং সেন্টার, রুহিয়া, ঠাকুরগাঁও | মোবাইল ও WhatsApp: 01715-672225</p>
+                <p class="text-sm">পরিচালনায়: মোঃ জাহাঙ্গীর হোসেন (এম.এ) | রুহিয়া, ঠাকুরগাঁও | মোবাইল ও WhatsApp: 01715-672225</p>
             </div>
             <div class="text-sm">
                 &copy; ২০২৬ ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার। সর্বস্বত্ব সংরক্ষিত।
