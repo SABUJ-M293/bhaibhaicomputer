@@ -57,105 +57,111 @@
 </head>
 <body class="text-slate-800 antialiased flex flex-col min-h-screen">
 
-    <!-- Top Notice Bar -->
-    <div class="bg-white border-b border-orange-200">
-        <div class="max-w-7xl mx-auto flex items-center">
-            <div class="bg-youth-orange text-white font-bold px-4 py-2 text-xs sm:text-sm shrink-0">
-                নোটিশ
-            </div>
-            <div class="ticker-wrapper py-2 px-3 text-xs sm:text-sm font-medium text-slate-800 flex-1">
-                <div class="ticker-track">
-                    <span class="mx-8 text-red-700 font-bold">🇧🇩 ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারের পক্ষ থেকে সকলকে মহান বিজয় দিবসের আন্তরিক শুভেচ্ছা ও অভিনন্দন!</span>
-                    <span class="mx-8">★ গণপ্রজাতন্ত্রী বাংলাদেশ সরকার কর্তৃক অনুমোদিত <strong>যুব উন্নয়ন কম্পিউটার ও শর্টহ্যান্ড প্রশিক্ষণ কেন্দ্র</strong>, প্রধান কার্যালয়, ঢাকা নিয়ন্ত্রণাধীন <strong>ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারে</strong> নতুন সেশনে ভর্তি চলছে!</span>
-                    <span class="mx-8 text-youth-teal font-semibold">★ পরিচালনায়: মোঃ জাহাঙ্গীর হোসেন (এম.এ, জিডিসিএ) | মোবাইল ও WhatsApp: 01715-672225 | ইমেইল: jhjisan@gmail.com | রুহিয়া, ঠাকুরগাঁও।</span>
+    <!-- ========================================================= -->
+    <!-- FROZEN / FIXED TOP HEADER GROUP (MARKED AREA IN SCREENSHOT) -->
+    <!-- ========================================================= -->
+    <div class="sticky top-0 z-50 shadow-md">
+        <!-- 1. Top Notice Bar -->
+        <div class="bg-white border-b border-orange-200">
+            <div class="max-w-7xl mx-auto flex items-center">
+                <div class="bg-youth-orange text-white font-bold px-4 py-2 text-xs sm:text-sm shrink-0">
+                    নোটিশ
+                </div>
+                <div class="ticker-wrapper py-2 px-3 text-xs sm:text-sm font-medium text-slate-800 flex-1">
+                    <div class="ticker-track">
+                        <span class="mx-8 text-red-700 font-bold">🇧🇩 ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারের পক্ষ থেকে সকলকে মহান বিজয় দিবসের আন্তরিক শুভেচ্ছা ও অভিনন্দন!</span>
+                        <span class="mx-8">★ গণপ্রজাতন্ত্রী বাংলাদেশ সরকার কর্তৃক অনুমোদিত <strong>যুব উন্নয়ন কম্পিউটার ও শর্টহ্যান্ড প্রশিক্ষণ কেন্দ্র</strong>, প্রধান কার্যালয়, ঢাকা নিয়ন্ত্রণাধীন <strong>ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারে</strong> নতুন সেশনে ভর্তি চলছে!</span>
+                        <span class="mx-8 text-youth-teal font-semibold">★ পরিচালনায়: মোঃ জাহাঙ্গীর হোসেন (এম.এ, জিডিসিএ) | মোবাইল ও WhatsApp: 01715-672225 | ইমেইল: jhjisan@gmail.com | রুহিয়া, ঠাকুরগাঁও।</span>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Orange Contact & Verification Strip -->
-    <div class="bg-youth-orange text-white text-xs sm:text-sm py-2 px-4">
-        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-            <div class="flex flex-wrap items-center gap-4 sm:gap-5 font-medium">
-                <a href="tel:01715672225" class="hover:underline flex items-center gap-1.5 whitespace-nowrap">
-                    <i class="fa-solid fa-phone"></i> 01715-672225
-                </a>
-                <a href="mailto:jhjisan@gmail.com" class="hover:underline flex items-center gap-1.5 whitespace-nowrap">
-                    <i class="fa-solid fa-envelope"></i> jhjisan@gmail.com
-                </a>
-                <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="bg-white/20 hover:bg-white/30 px-3 py-0.5 rounded-full font-bold flex items-center gap-1.5 transition whitespace-nowrap">
-                    <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span> সার্টিফিকেট ভেরিফিকেশন
-                </a>
-            </div>
-            <div class="flex items-center gap-4 whitespace-nowrap">
-                <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="hover:underline font-semibold">
-                    <i class="fa-solid fa-square-poll-vertical mr-1"></i> পরীক্ষার ফলাফল (Result)
-                </a>
-                <span class="hidden sm:inline border-l border-white/40 pl-3 font-semibold">youthict.org নিয়ন্ত্রণাধীন শাখা</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Single-Line Clean Header / Navbar -->
-    <header class="bg-gradient-to-r from-sky-50 via-white to-orange-50 shadow-sm sticky top-0 z-50 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20 gap-3">
-                <!-- Logo & Brand Name (Strictly Single-Line) -->
-                <button onclick="switchPage('home')" class="flex items-center gap-2.5 shrink-0 text-left focus:outline-none">
-                    <img src="logo.jpeg" alt="ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-youth-orange shadow shrink-0">
-                    <div class="whitespace-nowrap">
-                        <h1 class="text-base sm:text-lg xl:text-xl font-extrabold text-youth-teal leading-none">
-                            ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার
-                        </h1>
-                        <p class="text-[10px] sm:text-[11px] text-slate-600 font-semibold mt-1">
-                            <span class="text-youth-orange font-bold">youthict.org</span> নিয়ন্ত্রণাধীন | রুহিয়া, ঠাকুরগাঁও
-                        </p>
-                    </div>
-                </button>
-
-                <!-- Desktop Single-Line Navigation (Opens Separate Views) -->
-                <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-sm font-bold text-slate-700 whitespace-nowrap">
-                    <button onclick="switchPage('courses')" class="bg-youth-orange hover-youth-orange text-white px-3.5 py-2 rounded-md flex items-center gap-1.5 shadow-sm transition">
-                        <i class="fa-solid fa-grip text-xs"></i> কোর্স <i class="fa-solid fa-chevron-down text-[10px]"></i>
-                    </button>
-                    <button onclick="switchPage('home')" id="nav-home" class="nav-link text-youth-orange transition">হোম</button>
-                    <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="hover:text-youth-orange transition">
-                        পরীক্ষার ফলাফল
+        <!-- 2. Orange Contact & Verification Strip -->
+        <div class="bg-youth-orange text-white text-xs sm:text-sm py-2 px-4">
+            <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+                <div class="flex flex-wrap items-center gap-4 sm:gap-5 font-medium">
+                    <a href="tel:01715672225" class="hover:underline flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-phone"></i> 01715-672225
                     </a>
-                    <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="hover:text-youth-orange transition">
-                        সার্টিফিকেট ভেরিফিকেশন
+                    <a href="mailto:jhjisan@gmail.com" class="hover:underline flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-envelope"></i> jhjisan@gmail.com
                     </a>
-                    <button onclick="switchPage('gallery')" id="nav-gallery" class="nav-link hover:text-youth-orange transition">ফটো গ্যালারী</button>
-                    <button onclick="switchPage('about')" id="nav-about" class="nav-link hover:text-youth-orange transition">আমাদের সম্পর্কে</button>
-                    <button onclick="switchPage('contact')" id="nav-contact" class="nav-link hover:text-youth-orange transition">যোগাযোগ</button>
-                    <button onclick="switchPage('admission')" id="nav-admission" class="border-2 border-youth-orange text-youth-orange hover:bg-youth-orange hover:text-white px-3.5 py-1.5 rounded-md font-bold transition">
-                        অনলাইন ভর্তি
-                    </button>
-                </nav>
-
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="lg:hidden text-youth-teal text-2xl focus:outline-none shrink-0">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
+                    <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="bg-white/20 hover:bg-white/30 px-3 py-0.5 rounded-full font-bold flex items-center gap-1.5 transition whitespace-nowrap">
+                        <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span> সার্টিফিকেট ভেরিফিকেশন
+                    </a>
+                </div>
+                <div class="flex items-center gap-4 whitespace-nowrap">
+                    <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="hover:underline font-semibold">
+                        <i class="fa-solid fa-square-poll-vertical mr-1"></i> পরীক্ষার ফলাফল (Result)
+                    </a>
+                    <span class="hidden sm:inline border-l border-white/40 pl-3 font-semibold">youthict.org নিয়ন্ত্রণাধীন শাখা</span>
+                </div>
             </div>
         </div>
 
-        <!-- Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg text-sm font-semibold">
-            <button onclick="switchPage('home')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">হোম</button>
-            <button onclick="switchPage('courses')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">কোর্সসমূহ</button>
-            <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="block py-2 px-3 rounded hover:bg-orange-50 text-youth-orange">পরীক্ষার ফলাফল (Result)</a>
-            <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="block py-2 px-3 rounded hover:bg-orange-50 text-youth-orange">সার্টিফিকেট ভেরিফিকেশন</a>
-            <button onclick="switchPage('gallery')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">ফটো গ্যালারী</button>
-            <button onclick="switchPage('about')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">আমাদের সম্পর্কে</button>
-            <button onclick="switchPage('contact')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">যোগাযোগ</button>
-            <button onclick="switchPage('admission')" class="block w-full text-center bg-youth-orange text-white py-2.5 rounded-md font-bold mt-2">অনলাইন ভর্তি</button>
-        </div>
-    </header>
+        <!-- 3. Single-Line Clean Header / Navbar -->
+        <header class="bg-gradient-to-r from-sky-50 via-white to-orange-50 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20 gap-3">
+                    <!-- Logo & Brand Name (Strictly Single-Line) -->
+                    <button onclick="switchPage('home')" class="flex items-center gap-2.5 shrink-0 text-left focus:outline-none">
+                        <img src="logo.jpeg" alt="ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-youth-orange shadow shrink-0">
+                        <div class="whitespace-nowrap">
+                            <h1 class="text-base sm:text-lg xl:text-xl font-extrabold text-youth-teal leading-none">
+                                ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার
+                            </h1>
+                            <p class="text-[10px] sm:text-[11px] text-slate-600 font-semibold mt-1">
+                                <span class="text-youth-orange font-bold">youthict.org</span> নিয়ন্ত্রণাধীন | রুহিয়া, ঠাকুরগাঁও
+                            </p>
+                        </div>
+                    </button>
 
+                    <!-- Desktop Single-Line Navigation -->
+                    <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-sm font-bold text-slate-700 whitespace-nowrap">
+                        <button onclick="switchPage('courses')" class="bg-youth-orange hover-youth-orange text-white px-3.5 py-2 rounded-md flex items-center gap-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-grip text-xs"></i> কোর্স <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <button onclick="switchPage('home')" id="nav-home" class="nav-link text-youth-orange transition">হোম</button>
+                        <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="hover:text-youth-orange transition">
+                            পরীক্ষার ফলাফল
+                        </a>
+                        <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="hover:text-youth-orange transition">
+                            সার্টিফিকেট ভেরিফিকেশন
+                        </a>
+                        <button onclick="switchPage('gallery')" id="nav-gallery" class="nav-link hover:text-youth-orange transition">ফটো গ্যালারী</button>
+                        <button onclick="switchPage('about')" id="nav-about" class="nav-link hover:text-youth-orange transition">আমাদের সম্পর্কে</button>
+                        <button onclick="switchPage('contact')" id="nav-contact" class="nav-link hover:text-youth-orange transition">যোগাযোগ</button>
+                        <button onclick="switchPage('admission')" id="nav-admission" class="border-2 border-youth-orange text-youth-orange hover:bg-youth-orange hover:text-white px-3.5 py-1.5 rounded-md font-bold transition">
+                            অনলাইন ভর্তি
+                        </button>
+                    </nav>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="lg:hidden text-youth-teal text-2xl focus:outline-none shrink-0">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg text-sm font-semibold">
+                <button onclick="switchPage('home')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">হোম</button>
+                <button onclick="switchPage('courses')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">কোর্সসমূহ</button>
+                <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="block py-2 px-3 rounded hover:bg-orange-50 text-youth-orange">পরীক্ষার ফলাফল (Result)</a>
+                <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="block py-2 px-3 rounded hover:bg-orange-50 text-youth-orange">সার্টিফিকেট ভেরিফিকেশন</a>
+                <button onclick="switchPage('gallery')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">ফটো গ্যালারী</button>
+                <button onclick="switchPage('about')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">আমাদের সম্পর্কে</button>
+                <button onclick="switchPage('contact')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">যোগাযোগ</button>
+                <button onclick="switchPage('admission')" class="block w-full text-center bg-youth-orange text-white py-2.5 rounded-md font-bold mt-2">অনলাইন ভর্তি</button>
+            </div>
+        </header>
+    </div>
     <!-- ========================================================= -->
-    <!-- MAIN CONTENT CONTAINER (SINGLE-FILE MULTI-PAGE SWITCHER)  -->
+    <!-- END OF FROZEN TOP HEADER GROUP                            -->
     <!-- ========================================================= -->
+
+    <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-1">
 
         <!-- PAGE 1: LANDING PAGE (HOME) -->
@@ -798,7 +804,7 @@
 
     </main>
 
-    <!-- Footer (Always Visible at Bottom of Every Page View) -->
+    <!-- Footer -->
     <footer class="bg-youth-teal text-white pt-16 pb-8 mt-14 relative">
         <!-- Floating 3-Column Contact Card -->
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-28 mb-12">
@@ -884,7 +890,7 @@
     </a>
 
     <script>
-        // Single-File Page Switcher (Opens separate page view instead of scrolling down)
+        // Single-File Page Switcher
         function switchPage(pageName) {
             const pages = ['home', 'courses', 'gallery', 'about', 'contact', 'admission'];
             
@@ -905,10 +911,7 @@
                 }
             });
 
-            // Close mobile menu if open
             document.getElementById('mobile-menu').classList.add('hidden');
-            
-            // Jump instantly to top of the newly opened page view
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
