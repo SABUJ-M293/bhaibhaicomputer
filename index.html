@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="bn" class="scroll-smooth">
+<html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার | Youth ICT অনুমোদিত শাখা — রুহিয়া, ঠাকুরগাঁও</title>
+    <title>ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার | যুব উন্নয়ন কম্পিউটার ও শর্টহ্যান্ড প্রশিক্ষণ কেন্দ্র (youthict.org)</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         body {
@@ -30,7 +30,7 @@
         .ticker-track {
             display: inline-block;
             padding-left: 100%;
-            animation: ticker-scroll 45s linear infinite;
+            animation: ticker-scroll 48s linear infinite;
         }
         .ticker-wrapper:hover .ticker-track {
             animation-play-state: paused;
@@ -40,15 +40,24 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* Hero Soft Gradient matching screenshot */
+        /* Hero Soft Gradient */
         .hero-youth-bg {
             background: linear-gradient(135deg, #ffffff 0%, #eef6f8 60%, #e0eff4 100%);
         }
+
+        /* Smooth Page Fade-In Transition */
+        .page-view {
+            animation: fadeInPage 0.35s ease-in-out;
+        }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
-<body class="text-slate-800 antialiased">
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
 
-    <!-- Top Notice Bar (Matching Youth ICT Screenshot) -->
+    <!-- Top Notice Bar -->
     <div class="bg-white border-b border-orange-200">
         <div class="max-w-7xl mx-auto flex items-center">
             <div class="bg-youth-orange text-white font-bold px-4 py-2 text-xs sm:text-sm shrink-0">
@@ -57,8 +66,8 @@
             <div class="ticker-wrapper py-2 px-3 text-xs sm:text-sm font-medium text-slate-800 flex-1">
                 <div class="ticker-track">
                     <span class="mx-8 text-red-700 font-bold">🇧🇩 ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারের পক্ষ থেকে সকলকে মহান বিজয় দিবসের আন্তরিক শুভেচ্ছা ও অভিনন্দন!</span>
-                    <span class="mx-8">★ গণপ্রজাতন্ত্রী বাংলাদেশ সরকার কর্তৃক অনুমোদিত <strong>Youth ICT (youthict.org)</strong> পরিচালিত <strong>ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার, রুহিয়া, ঠাকুরগাঁও</strong>-এ নতুন সেশনে ভর্তি চলছে!</span>
-                    <span class="mx-8 text-youth-teal font-semibold">★ পরিচালনায়: মোঃ জাহাঙ্গীর হোসেন (এম.এ) | মোবাইল ও WhatsApp: 01715-672225</span>
+                    <span class="mx-8">★ গণপ্রজাতন্ত্রী বাংলাদেশ সরকার কর্তৃক অনুমোদিত <strong>যুব উন্নয়ন কম্পিউটার ও শর্টহ্যান্ড প্রশিক্ষণ কেন্দ্র</strong>, প্রধান কার্যালয়, ঢাকা নিয়ন্ত্রণাধীন <strong>ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারে</strong> নতুন সেশনে ভর্তি চলছে!</span>
+                    <span class="mx-8 text-youth-teal font-semibold">★ পরিচালনায়: মোঃ জাহাঙ্গীর হোসেন (এম.এ, জিডিসিএ) | মোবাইল ও WhatsApp: 01715-672225 | ইমেইল: jhjisan@gmail.com | রুহিয়া, ঠাকুরগাঁও।</span>
                 </div>
             </div>
         </div>
@@ -67,70 +76,65 @@
     <!-- Orange Contact & Verification Strip -->
     <div class="bg-youth-orange text-white text-xs sm:text-sm py-2 px-4">
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-            <div class="flex flex-wrap items-center gap-4 sm:gap-6 font-medium">
-                <a href="tel:01715672225" class="hover:underline flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-4 sm:gap-5 font-medium">
+                <a href="tel:01715672225" class="hover:underline flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-phone"></i> 01715-672225
                 </a>
-                <a href="https://wa.me/8801715672225" target="_blank" class="hover:underline flex items-center gap-1.5">
-                    <i class="fa-brands fa-whatsapp"></i> WhatsApp: 01715-672225
+                <a href="mailto:jhjisan@gmail.com" class="hover:underline flex items-center gap-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-envelope"></i> jhjisan@gmail.com
                 </a>
-                <a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="bg-white/20 hover:bg-white/30 px-3 py-0.5 rounded-full font-bold flex items-center gap-1.5 transition">
+                <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="bg-white/20 hover:bg-white/30 px-3 py-0.5 rounded-full font-bold flex items-center gap-1.5 transition whitespace-nowrap">
                     <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span> সার্টিফিকেট ভেরিফিকেশন
                 </a>
             </div>
-            <div class="flex items-center gap-4">
-                <a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="hover:underline font-semibold">
+            <div class="flex items-center gap-4 whitespace-nowrap">
+                <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="hover:underline font-semibold">
                     <i class="fa-solid fa-square-poll-vertical mr-1"></i> পরীক্ষার ফলাফল (Result)
                 </a>
-                <span class="hidden sm:inline border-l border-white/40 pl-3 font-semibold">Youth ICT অনুমোদিত শাখা</span>
+                <span class="hidden sm:inline border-l border-white/40 pl-3 font-semibold">youthict.org নিয়ন্ত্রণাধীন শাখা</span>
             </div>
         </div>
     </div>
 
-    <!-- Main Navigation Header (Medium-Light Clean Style) -->
+    <!-- Single-Line Clean Header / Navbar -->
     <header class="bg-gradient-to-r from-sky-50 via-white to-orange-50 shadow-sm sticky top-0 z-50 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo & Institute Name -->
-                <div class="flex items-center gap-3">
-                    <a href="#" class="flex items-center gap-3">
-                        <img src="logo.jpeg" alt="ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-youth-orange shadow">
-                        <div>
-                            <h1 class="text-base sm:text-xl font-bold text-youth-teal leading-tight">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</h1>
-                            <p class="text-[11px] sm:text-xs text-slate-600 font-semibold">
-                                পরিচালিত: <span class="text-youth-orange font-bold">Youth ICT (youthict.org)</span> | রুহিয়া, ঠাকুরগাঁও
-                            </p>
-                        </div>
-                    </a>
-
-                    <!-- Orange Course Dropdown Button like Screenshot -->
-                    <div class="hidden xl:block ml-3">
-                        <a href="#courses" class="bg-youth-orange hover-youth-orange text-white px-4 py-2 rounded-md text-sm font-bold flex items-center gap-2 shadow-sm transition">
-                            <i class="fa-solid fa-grip"></i> কোর্সসমূহ <i class="fa-solid fa-chevron-down text-xs"></i>
-                        </a>
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 gap-3">
+                <!-- Logo & Brand Name (Strictly Single-Line) -->
+                <button onclick="switchPage('home')" class="flex items-center gap-2.5 shrink-0 text-left focus:outline-none">
+                    <img src="logo.jpeg" alt="ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-youth-orange shadow shrink-0">
+                    <div class="whitespace-nowrap">
+                        <h1 class="text-base sm:text-lg xl:text-xl font-extrabold text-youth-teal leading-none">
+                            ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার
+                        </h1>
+                        <p class="text-[10px] sm:text-[11px] text-slate-600 font-semibold mt-1">
+                            <span class="text-youth-orange font-bold">youthict.org</span> নিয়ন্ত্রণাধীন | রুহিয়া, ঠাকুরগাঁও
+                        </p>
                     </div>
-                </div>
+                </button>
 
-                <!-- Desktop Menu Links -->
-                <nav class="hidden lg:flex items-center space-x-5 text-sm font-semibold text-slate-700">
-                    <a href="#home" class="hover:text-youth-orange transition">হোম</a>
-                    <a href="#courses" class="hover:text-youth-orange transition">কোর্সসমূহ</a>
-                    <a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="hover:text-youth-orange transition flex items-center gap-1">
-                        পরীক্ষার ফলাফল <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-youth-orange"></i>
+                <!-- Desktop Single-Line Navigation (Opens Separate Views) -->
+                <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-sm font-bold text-slate-700 whitespace-nowrap">
+                    <button onclick="switchPage('courses')" class="bg-youth-orange hover-youth-orange text-white px-3.5 py-2 rounded-md flex items-center gap-1.5 shadow-sm transition">
+                        <i class="fa-solid fa-grip text-xs"></i> কোর্স <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </button>
+                    <button onclick="switchPage('home')" id="nav-home" class="nav-link text-youth-orange transition">হোম</button>
+                    <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="hover:text-youth-orange transition">
+                        পরীক্ষার ফলাফল
                     </a>
-                    <a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="hover:text-youth-orange transition flex items-center gap-1">
-                        সার্টিফিকেট ভেরিফিকেশন <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-youth-orange"></i>
+                    <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="hover:text-youth-orange transition">
+                        সার্টিফিকেট ভেরিফিকেশন
                     </a>
-                    <a href="#gallery" class="hover:text-youth-orange transition">ফটো গ্যালারী</a>
-                    <a href="#about" class="hover:text-youth-orange transition">আমাদের সম্পর্কে</a>
-                    <a href="#contact" class="hover:text-youth-orange transition">যোগাযোগ</a>
-                    <a href="#admission" class="border-2 border-youth-orange text-youth-orange hover:bg-youth-orange hover:text-white px-4 py-1.5 rounded-md font-bold transition">
+                    <button onclick="switchPage('gallery')" id="nav-gallery" class="nav-link hover:text-youth-orange transition">ফটো গ্যালারী</button>
+                    <button onclick="switchPage('about')" id="nav-about" class="nav-link hover:text-youth-orange transition">আমাদের সম্পর্কে</button>
+                    <button onclick="switchPage('contact')" id="nav-contact" class="nav-link hover:text-youth-orange transition">যোগাযোগ</button>
+                    <button onclick="switchPage('admission')" id="nav-admission" class="border-2 border-youth-orange text-youth-orange hover:bg-youth-orange hover:text-white px-3.5 py-1.5 rounded-md font-bold transition">
                         অনলাইন ভর্তি
-                    </a>
+                    </button>
                 </nav>
 
                 <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="lg:hidden text-youth-teal text-2xl focus:outline-none">
+                <button id="mobile-menu-btn" class="lg:hidden text-youth-teal text-2xl focus:outline-none shrink-0">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
@@ -138,672 +142,809 @@
 
         <!-- Mobile Dropdown -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg text-sm font-semibold">
-            <a href="#home" class="block py-2 px-3 rounded hover:bg-orange-50">হোম</a>
-            <a href="#courses" class="block py-2 px-3 rounded hover:bg-orange-50">কোর্সসমূহ</a>
-            <a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="block py-2 px-3 rounded hover:bg-orange-50 text-youth-orange">পরীক্ষার ফলাফল (youthict.org)</a>
-            <a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="block py-2 px-3 rounded hover:bg-orange-50 text-youth-orange">সার্টিফিকেট ভেরিফিকেশন (youthict.org)</a>
-            <a href="#gallery" class="block py-2 px-3 rounded hover:bg-orange-50">ফটো গ্যালারী</a>
-            <a href="#about" class="block py-2 px-3 rounded hover:bg-orange-50">আমাদের সম্পর্কে</a>
-            <a href="#contact" class="block py-2 px-3 rounded hover:bg-orange-50">যোগাযোগ</a>
-            <a href="#admission" class="block text-center bg-youth-orange text-white py-2.5 rounded-md font-bold mt-2">ছাত্র/ছাত্রী ভর্তির আবেদন</a>
+            <button onclick="switchPage('home')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">হোম</button>
+            <button onclick="switchPage('courses')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">কোর্সসমূহ</button>
+            <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="block py-2 px-3 rounded hover:bg-orange-50 text-youth-orange">পরীক্ষার ফলাফল (Result)</a>
+            <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="block py-2 px-3 rounded hover:bg-orange-50 text-youth-orange">সার্টিফিকেট ভেরিফিকেশন</a>
+            <button onclick="switchPage('gallery')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">ফটো গ্যালারী</button>
+            <button onclick="switchPage('about')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">আমাদের সম্পর্কে</button>
+            <button onclick="switchPage('contact')" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-50">যোগাযোগ</button>
+            <button onclick="switchPage('admission')" class="block w-full text-center bg-youth-orange text-white py-2.5 rounded-md font-bold mt-2">অনলাইন ভর্তি</button>
         </div>
     </header>
 
-    <!-- Hero Section (Matching Youth ICT Screenshot 1) -->
-    <section id="home" class="hero-youth-bg py-12 lg:py-20 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-10 items-center">
-                <!-- Left Text -->
-                <div class="lg:col-span-6 space-y-4">
-                    <p class="text-sm sm:text-base font-semibold text-slate-700">
-                        গণপ্রজাতন্ত্রী বাংলাদেশ সরকার কর্তৃক অনুমোদিত (<span class="text-youth-teal font-bold">Youth ICT</span> পরিচালিত)
-                    </p>
-                    <h2 class="text-3xl sm:text-5xl font-extrabold text-youth-orange leading-tight">
-                        ভাই ভাই কম্পিউটার
-                    </h2>
-                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
-                        ট্রেনিং সেন্টার — রুহিয়া, ঠাকুরগাঁও
-                    </h3>
-                    <p class="text-slate-600 text-base leading-relaxed text-justify">
-                        আমাদের প্রতিষ্ঠানের পক্ষ থেকে আপনাদের সকলকে জানাই আন্তরিক শুভেচ্ছা। আমরা তৃণমূল পর্যায়ে তথ্য প্রযুক্তির উন্নয়নের লক্ষ্যে কাজ করে আসছি। পিছিয়ে থাকা জনগোষ্ঠীকে প্রযুক্তিভিত্তিক দক্ষতা অর্জনে এবং বেকার যুব সমাজকে কর্মসংস্থানের মাধ্যমে আত্মনির্ভরশীল হিসেবে গড়ে তুলতে <strong>Youth ICT (youthict.org)</strong>-এর অধীনে পরিচালিত হচ্ছে <strong>ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</strong>। কোর্স শেষে সরকারি অনুমোদিত সনদ প্রদান করা হয়, যা অনলাইনে যাচাইযোগ্য।
-                    </p>
-                    <div class="bg-white/80 border-l-4 border-youth-orange p-3 rounded-r-lg text-sm text-slate-800 shadow-sm">
-                        <strong>পরিচালনায়:</strong> মোঃ জাহাঙ্গীর হোসেন (এম.এ) | <strong>মোবাইল ও WhatsApp:</strong> <a href="tel:01715672225" class="text-youth-orange font-bold">01715-672225</a>
-                    </div>
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT CONTAINER (SINGLE-FILE MULTI-PAGE SWITCHER)  -->
+    <!-- ========================================================= -->
+    <main class="flex-1">
 
-                    <!-- Action Buttons matching screenshot -->
-                    <div class="flex flex-wrap gap-3 pt-3">
-                        <a href="#admission" class="bg-youth-orange hover-youth-orange text-white px-6 py-3 rounded-md font-bold text-sm sm:text-base shadow-md transition">
-                            ছাত্র/ছাত্রী ভর্তির আবেদন
-                        </a>
-                        <a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="bg-youth-teal hover:bg-slate-800 text-white px-6 py-3 rounded-md font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
-                            <i class="fa-solid fa-certificate text-amber-300"></i> সার্টিফিকেট ভেরিফিকেশন
-                        </a>
-                    </div>
-                </div>
+        <!-- PAGE 1: LANDING PAGE (HOME) -->
+        <div id="page-home" class="page-view">
+            <!-- Hero Section -->
+            <section class="hero-youth-bg py-12 lg:py-16 border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        <!-- Left Main Content -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="inline-block bg-teal-50 border border-teal-200 text-youth-teal text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-md leading-snug">
+                                গণপ্রজাতন্ত্রী বাংলাদেশ সরকার কর্তৃক অনুমোদিত <strong>যুব উন্নয়ন কম্পিউটার ও শর্টহ্যান্ড প্রশিক্ষণ কেন্দ্র</strong>, প্রধান কার্যালয়, ঢাকা নিয়ন্ত্রণাধীন (<span class="text-youth-orange">youthict.org</span>)
+                            </div>
+                            
+                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-youth-orange leading-tight">
+                                ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার
+                            </h2>
 
-                <!-- Right Showcase Card matching screenshot -->
-                <div class="lg:col-span-6">
-                    <div class="bg-gradient-to-br from-sky-100 via-teal-50 to-cyan-100 p-6 sm:p-8 rounded-2xl border border-teal-200 shadow-lg text-center relative overflow-hidden">
-                        <div class="grid grid-cols-2 gap-3 mb-4">
-                            <img src="training1.jpeg" alt="কম্পিউটার ল্যাব" class="w-full h-36 sm:h-44 object-cover rounded-xl shadow border-2 border-white">
-                            <img src="practical.jpeg" alt="হাতে-কলমে প্রশিক্ষণ" class="w-full h-36 sm:h-44 object-cover rounded-xl shadow border-2 border-white">
-                        </div>
-                        <div class="bg-white/90 backdrop-blur-sm rounded-xl p-3 shadow-sm border border-teal-100">
-                            <p class="font-bold text-youth-teal text-base sm:text-lg">দক্ষ জনবল সৃষ্টির লক্ষ্যে আমরা আছি আপনার পাশে</p>
-                            <p class="text-xs text-slate-600 mt-0.5">Youth ICT অনুমোদিত আঞ্চলিক শাখা — রুহিয়া, ঠাকুরগাঁও</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900">
+                                দক্ষতা অর্জনে গড়ুন উজ্জ্বল ভবিষ্যৎ — নিজেকে চাকরির বাজার ও ফ্রিল্যান্সিংয়ের জন্য প্রস্তুত করুন
+                            </h3>
 
-    <!-- 3 Quick Career Cards (Matching Youth ICT Screenshot 2 Top) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-10">
-        <div class="grid md:grid-cols-3 gap-5">
-            <a href="#courses" class="bg-white p-5 rounded-lg shadow-md border border-slate-100 hover:border-youth-orange transition flex justify-between items-center group">
-                <div>
-                    <span class="text-xs text-slate-500 block">ক্যারিয়ার গড়ুন</span>
-                    <h4 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-youth-orange transition">ডিজিটাল মার্কেটার</h4>
-                </div>
-                <span class="text-xs font-bold text-youth-teal flex items-center gap-1">কোর্স মেনু <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
-            </a>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed text-justify">
+                                রুহিয়া, ঠাকুরগাঁও-এর একটি নির্ভরযোগ্য ও আধুনিক তথ্যপ্রযুক্তি প্রশিক্ষণ প্রতিষ্ঠান। হাতে-কলমে প্র্যাকটিক্যাল ক্লাস, অভিজ্ঞ প্রশিক্ষক এবং কোর্স শেষে গণপ্রজাতন্ত্রী বাংলাদেশ সরকার অনুমোদিত <strong>যুব উন্নয়ন কম্পিউটার ও শর্টহ্যান্ড প্রশিক্ষণ কেন্দ্র</strong>-এর সরকারি সনদের মাধ্যমে নিজেকে চাকরির বাজার ও ফ্রিল্যান্সিংয়ের জন্য প্রস্তুত করুন।
+                            </p>
 
-            <a href="#courses" class="bg-white p-5 rounded-lg shadow-md border border-slate-100 hover:border-youth-orange transition flex justify-between items-center group">
-                <div>
-                    <span class="text-xs text-slate-500 block">ক্যারিয়ার গড়ুন</span>
-                    <h4 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-youth-orange transition">গ্রাফিক্স ডিজাইনার</h4>
-                </div>
-                <span class="text-xs font-bold text-youth-teal flex items-center gap-1">কোর্স মেনু <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
-            </a>
+                            <!-- Duration Badge Strip -->
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <span class="bg-youth-teal text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded">
+                                    <i class="fa-regular fa-clock text-amber-300 mr-1"></i> ৩ ও ৬ মাস এবং ১ বছর মেয়াদী কোর্স
+                                </span>
+                                <span class="bg-emerald-700 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded">
+                                    <i class="fa-solid fa-bullhorn text-amber-300 mr-1"></i> নতুন সেশনে ভর্তি চলছে!
+                                </span>
+                            </div>
 
-            <a href="#courses" class="bg-white p-5 rounded-lg shadow-md border border-slate-100 hover:border-youth-orange transition flex justify-between items-center group">
-                <div>
-                    <span class="text-xs text-slate-500 block">ক্যারিয়ার গড়ুন</span>
-                    <h4 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-youth-orange transition">অফিস এপ্লিকেশন এক্সপার্ট</h4>
-                </div>
-                <span class="text-xs font-bold text-youth-teal flex items-center gap-1">কোর্স মেনু <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
-            </a>
-        </div>
-    </section>
-
-    <!-- Popular Courses Section with Youth ICT Tabs (Basic, Diploma, Other) -->
-    <section id="courses" class="py-16 lg:py-20 bg-white mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-youth-orange">আমাদের জনপ্রিয় কোর্সসমূহ</h2>
-                <p class="text-slate-600 mt-2 text-sm sm:text-base">
-                    শিক্ষার পাশাপাশি কম্পিউটার শিক্ষা হতে পারে আপনার স্বপ্নদ্রষ্টা, তাই ক্যারিয়ার গড়তে আজই যোগাযোগ করুন ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারে
-                </p>
-
-                <!-- Youth ICT Category Tabs -->
-                <div class="flex justify-center border-b border-slate-200 mt-8 gap-6 sm:gap-12">
-                    <button onclick="filterCourseTab('basic')" id="tab-basic" class="course-tab pb-3 text-sm sm:text-base font-bold text-youth-teal border-b-2 border-youth-teal transition">
-                        বেসিক কোর্স
-                    </button>
-                    <button onclick="filterCourseTab('diploma')" id="tab-diploma" class="course-tab pb-3 text-sm sm:text-base font-bold text-slate-500 hover:text-youth-teal border-b-2 border-transparent transition">
-                        ডিপ্লোমা কোর্স
-                    </button>
-                    <button onclick="filterCourseTab('other')" id="tab-other" class="course-tab pb-3 text-sm sm:text-base font-bold text-slate-500 hover:text-youth-teal border-b-2 border-transparent transition">
-                        অন্যান্য কোর্স
-                    </button>
-                </div>
-            </div>
-
-            <!-- Courses Grid -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7" id="youth-courses-grid">
-                
-                <!-- Basic Course 1 -->
-                <div class="youth-course-card bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col" data-category="basic">
-                    <div class="h-44 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 p-6 text-white flex flex-col justify-between relative">
-                        <div class="flex justify-between items-start">
-                            <span class="bg-black/30 text-xs font-bold px-2.5 py-1 rounded">মেয়াদ: ৩ ও ৬ মাস</span>
-                            <div class="flex gap-1.5 text-lg">
-                                <span class="bg-blue-700 w-7 h-7 rounded flex items-center justify-center font-bold text-xs">W</span>
-                                <span class="bg-emerald-700 w-7 h-7 rounded flex items-center justify-center font-bold text-xs">X</span>
-                                <span class="bg-orange-700 w-7 h-7 rounded flex items-center justify-center font-bold text-xs">P</span>
+                            <!-- Action Buttons -->
+                            <div class="flex flex-wrap gap-3 pt-3">
+                                <button onclick="switchPage('admission')" class="bg-youth-orange hover-youth-orange text-white px-6 py-3 rounded-md font-bold text-sm sm:text-base shadow-md transition">
+                                    ছাত্র/ছাত্রী ভর্তির আবেদন
+                                </button>
+                                <button onclick="switchPage('courses')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-3 rounded-md font-bold text-sm sm:text-base shadow-md transition">
+                                    সকল কোর্স দেখুন
+                                </button>
+                                <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="bg-youth-teal hover:bg-slate-800 text-white px-6 py-3 rounded-md font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+                                    <i class="fa-solid fa-certificate text-amber-300"></i> রেজাল্ট ও সার্টিফিকেট ভেরিফিকেশন
+                                </a>
                             </div>
                         </div>
-                        <h4 class="text-xl font-bold">Office Application Program</h4>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg text-center mb-2">Office Application Program</h3>
-                            <p class="text-xs text-slate-600 text-center mb-4">MS Word, MS Excel, MS PowerPoint, MS Access, বাংলা-ইংরেজি টাইপিং ও ইন্টারনেট ব্রাউজিং।</p>
-                        </div>
-                        <button onclick="selectCourseAndScroll('Office Application Program (৩/৬ মাস)')" class="w-full bg-slate-100 hover:bg-youth-orange hover:text-white text-youth-teal font-bold py-2 rounded-lg text-sm transition">
-                            ভর্তি আবেদন করুন
-                        </button>
-                    </div>
-                </div>
 
-                <!-- Basic Course 2 -->
-                <div class="youth-course-card bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col" data-category="basic">
-                    <div class="h-44 bg-gradient-to-r from-indigo-900 via-purple-800 to-orange-600 p-6 text-white flex flex-col justify-between">
-                        <div class="flex justify-between items-start">
-                            <span class="bg-black/30 text-xs font-bold px-2.5 py-1 rounded">মেয়াদ: ৬ মাস</span>
-                            <i class="fa-solid fa-laptop-file text-2xl text-amber-300"></i>
-                        </div>
-                        <h4 class="text-xl font-bold">Advance Office Application Programme</h4>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg text-center mb-2">Advance Office Application Programme</h3>
-                            <p class="text-xs text-slate-600 text-center mb-4">অ্যাডভান্সড এক্সেল ফর্মুলা, ডাটাবেজ ম্যানেজমেন্ট, অফিসিয়াল রিপোর্ট তৈরি ও ই-ফাইলিং।</p>
-                        </div>
-                        <button onclick="selectCourseAndScroll('Advance Office Application Programme (৬ মাস)')" class="w-full bg-slate-100 hover:bg-youth-orange hover:text-white text-youth-teal font-bold py-2 rounded-lg text-sm transition">
-                            ভর্তি আবেদন করুন
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Basic Course 3 -->
-                <div class="youth-course-card bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col" data-category="basic">
-                    <div class="h-44 bg-gradient-to-r from-indigo-950 via-blue-900 to-indigo-800 p-6 text-white flex flex-col justify-between">
-                        <div class="flex justify-between items-start">
-                            <span class="bg-youth-orange text-xs font-bold px-2.5 py-1 rounded">মেয়াদ: ৩ ও ৬ মাস</span>
-                            <i class="fa-solid fa-bullhorn text-2xl text-amber-400"></i>
-                        </div>
-                        <h4 class="text-xl font-bold text-amber-300">Digital Marketing</h4>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg text-center mb-2">Digital Marketing</h3>
-                            <p class="text-xs text-slate-600 text-center mb-4">Facebook ও YouTube মার্কেটিং, SEO, কন্টেন্ট ক্রিয়েশন এবং অনলাইন মার্কেটপ্লেস গাইডলাইন।</p>
-                        </div>
-                        <button onclick="selectCourseAndScroll('Digital Marketing (৩/৬ মাস)')" class="w-full bg-slate-100 hover:bg-youth-orange hover:text-white text-youth-teal font-bold py-2 rounded-lg text-sm transition">
-                            ভর্তি আবেদন করুন
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Diploma Course 1 -->
-                <div class="youth-course-card hidden bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex-col" data-category="diploma">
-                    <div class="h-44 bg-gradient-to-r from-teal-800 to-emerald-600 p-6 text-white flex flex-col justify-between">
-                        <div class="flex justify-between items-start">
-                            <span class="bg-black/30 text-xs font-bold px-2.5 py-1 rounded">মেয়াদ: ১ বছর (ডিপ্লোমা)</span>
-                            <i class="fa-solid fa-graduation-cap text-2xl text-amber-300"></i>
-                        </div>
-                        <h4 class="text-xl font-bold">Diploma in Computer Science & ICT</h4>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg text-center mb-2">Diploma in Computer Science & ICT</h3>
-                            <p class="text-xs text-slate-600 text-center mb-4">অফিস অ্যাপ্লিকেশন, ডাটাবেজ প্রোগ্রামিং, হার্ডওয়্যার এবং ইন্টারনেট টেকনোলজির পূর্ণাঙ্গ ডিপ্লোমা কোর্স।</p>
-                        </div>
-                        <button onclick="selectCourseAndScroll('Diploma in Computer Science & ICT (১ বছর)')" class="w-full bg-slate-100 hover:bg-youth-orange hover:text-white text-youth-teal font-bold py-2 rounded-lg text-sm transition">
-                            ভর্তি আবেদন করুন
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Diploma Course 2 -->
-                <div class="youth-course-card hidden bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex-col" data-category="diploma">
-                    <div class="h-44 bg-gradient-to-r from-purple-800 to-pink-600 p-6 text-white flex flex-col justify-between">
-                        <div class="flex justify-between items-start">
-                            <span class="bg-black/30 text-xs font-bold px-2.5 py-1 rounded">মেয়াদ: ৬ মাস / ১ বছর</span>
-                            <i class="fa-solid fa-pen-nib text-2xl text-amber-300"></i>
-                        </div>
-                        <h4 class="text-xl font-bold">Professional Graphics Design</h4>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg text-center mb-2">Professional Graphics Design</h3>
-                            <p class="text-xs text-slate-600 text-center mb-4">Adobe Photoshop, Illustrator, লোগো, ব্যানার, ব্রোশিউর ও ফ্রিল্যান্সিং প্রজেক্ট।</p>
-                        </div>
-                        <button onclick="selectCourseAndScroll('Professional Graphics Design (৬ মাস/১ বছর)')" class="w-full bg-slate-100 hover:bg-youth-orange hover:text-white text-youth-teal font-bold py-2 rounded-lg text-sm transition">
-                            ভর্তি আবেদন করুন
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Diploma Course 3 -->
-                <div class="youth-course-card hidden bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col" data-category="diploma">
-                    <div class="h-44 bg-gradient-to-r from-blue-800 to-cyan-600 p-6 text-white flex flex-col justify-between">
-                        <div class="flex justify-between items-start">
-                            <span class="bg-black/30 text-xs font-bold px-2.5 py-1 rounded">মেয়াদ: ৬ মাস / ১ বছর</span>
-                            <i class="fa-solid fa-code text-2xl text-amber-300"></i>
-                        </div>
-                        <h4 class="text-xl font-bold">Web Design & Development</h4>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg text-center mb-2">Web Design & Development</h3>
-                            <p class="text-xs text-slate-600 text-center mb-4">HTML5, CSS3, JavaScript, Bootstrap, Tailwind ও WordPress ওয়েবসাইট ডেভেলপমেন্ট।</p>
-                        </div>
-                        <button onclick="selectCourseAndScroll('Web Design & Development (৬ মাস/১ বছর)')" class="w-full bg-slate-100 hover:bg-youth-orange hover:text-white text-youth-teal font-bold py-2 rounded-lg text-sm transition">
-                            ভর্তি আবেদন করুন
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Other Course 1 -->
-                <div class="youth-course-card hidden bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col" data-category="other">
-                    <div class="h-44 bg-gradient-to-r from-slate-800 to-slate-600 p-6 text-white flex flex-col justify-between">
-                        <div class="flex justify-between items-start">
-                            <span class="bg-youth-orange text-xs font-bold px-2.5 py-1 rounded">মেয়াদ: ৩ ও ৬ মাস</span>
-                            <i class="fa-solid fa-screwdriver-wrench text-2xl text-amber-300"></i>
-                        </div>
-                        <h4 class="text-xl font-bold">Hardware & Networking</h4>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg text-center mb-2">Hardware & Networking</h3>
-                            <p class="text-xs text-slate-600 text-center mb-4">কম্পিউটার অ্যাসেম্বলিং, ট্রাবলশুটিং, উইন্ডোজ সেটআপ এবং লোকাল এরিয়া নেটওয়ার্কিং।</p>
-                        </div>
-                        <button onclick="selectCourseAndScroll('Hardware & Networking (৩/৬ মাস)')" class="w-full bg-slate-100 hover:bg-youth-orange hover:text-white text-youth-teal font-bold py-2 rounded-lg text-sm transition">
-                            ভর্তি আবেদন করুন
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Other Course 2 -->
-                <div class="youth-course-card hidden bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col" data-category="other">
-                    <div class="h-44 bg-gradient-to-r from-rose-700 to-orange-600 p-6 text-white flex flex-col justify-between">
-                        <div class="flex justify-between items-start">
-                            <span class="bg-black/30 text-xs font-bold px-2.5 py-1 rounded">মেয়াদ: ৩ ও ৬ মাস</span>
-                            <i class="fa-solid fa-compass-drafting text-2xl text-amber-300"></i>
-                        </div>
-                        <h4 class="text-xl font-bold">AutoCAD (2D & 3D)</h4>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg text-center mb-2">AutoCAD (2D & 3D)</h3>
-                            <p class="text-xs text-slate-600 text-center mb-4">সিভিল ও আর্কিটেকচারাল বিল্ডিং প্ল্যান, ফ্লোর ডিজাইন এবং থ্রিডি মডেলিং।</p>
-                        </div>
-                        <button onclick="selectCourseAndScroll('AutoCAD 2D & 3D (৩/৬ মাস)')" class="w-full bg-slate-100 hover:bg-youth-orange hover:text-white text-youth-teal font-bold py-2 rounded-lg text-sm transition">
-                            ভর্তি আবেদন করুন
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Other Course 3 -->
-                <div class="youth-course-card hidden bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col" data-category="other">
-                    <div class="h-44 bg-gradient-to-r from-cyan-800 to-teal-700 p-6 text-white flex flex-col justify-between">
-                        <div class="flex justify-between items-start">
-                            <span class="bg-black/30 text-xs font-bold px-2.5 py-1 rounded">মেয়াদ: ৩ ও ৬ মাস</span>
-                            <i class="fa-solid fa-keyboard text-2xl text-amber-300"></i>
-                        </div>
-                        <h4 class="text-xl font-bold">Short-Hand & Secretarial Science</h4>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg text-center mb-2">Short-Hand & Secretarial Science</h3>
-                            <p class="text-xs text-slate-600 text-center mb-4">সাঁটলিপি ও কম্পিউটার মুদ্রাক্ষরিক পদের সরকারি চাকরির প্রস্তুতির বিশেষ কোর্স।</p>
-                        </div>
-                        <button onclick="selectCourseAndScroll('Short-Hand & Secretarial Science (৩/৬ মাস)')" class="w-full bg-slate-100 hover:bg-youth-orange hover:text-white text-youth-teal font-bold py-2 rounded-lg text-sm transition">
-                            ভর্তি আবেদন করুন
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Show All Courses Button -->
-            <div class="text-center mt-10">
-                <button onclick="showAllYouthCourses()" class="bg-youth-orange hover-youth-orange text-white px-7 py-2.5 rounded-md font-bold text-sm sm:text-base shadow transition">
-                    সকল কোর্স সমূহ দেখুন
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certificate Verification & Result Direct Portal Section -->
-    <section class="py-12 bg-gradient-to-r from-sky-50 via-white to-orange-50 border-y border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="space-y-2 text-center md:text-left">
-                    <span class="inline-block bg-orange-100 text-youth-orange text-xs font-bold px-3 py-1 rounded-full">অনলাইন যাচাইকরণ সেবা</span>
-                    <h3 class="text-2xl font-bold text-youth-teal">পরীক্ষার ফলাফল ও সার্টিফিকেট ভেরিফিকেশন</h3>
-                    <p class="text-sm text-slate-600 max-w-xl">
-                        আমাদের প্রতিষ্ঠান থেকে প্রশিক্ষণপ্রাপ্ত শিক্ষার্থীরা সরাসরি <strong>Youth ICT (youthict.org)</strong> ওয়েবসাইটে প্রবেশ করে রোল ও রেজিস্ট্রেশন নম্বরের মাধ্যমে পরীক্ষার ফলাফল ও সরকারি সনদ যাচাই করতে পারবেন।
-                    </p>
-                </div>
-                <div class="flex flex-wrap justify-center gap-3 shrink-0">
-                    <a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="bg-youth-teal hover:bg-slate-800 text-white px-5 py-3 rounded-lg font-bold text-sm flex items-center gap-2 shadow transition">
-                        <i class="fa-solid fa-square-poll-vertical text-amber-300"></i> রেজাল্ট দেখুন (youthict.org)
-                    </a>
-                    <a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="bg-youth-orange hover-youth-orange text-white px-5 py-3 rounded-lg font-bold text-sm flex items-center gap-2 shadow transition">
-                        <i class="fa-solid fa-shield-check"></i> সার্টিফিকেট ভেরিফাই করুন
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Statistics Monitoring Section (Matching Youth ICT Screenshot 3) -->
-    <section class="py-16 bg-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-youth-orange">আমাদের সাফল্য ও শিক্ষার্থী পরিসংখ্যান</h2>
-            <p class="text-slate-600 text-sm mt-1 mb-10">আমাদের শিক্ষার্থী ও অভিভাবকদের আস্থার প্রতি আমরা কৃতজ্ঞ</p>
-
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                <div class="bg-youth-teal text-white p-7 rounded-md shadow-md flex flex-col items-center justify-center">
-                    <i class="fa-solid fa-users text-3xl mb-3"></i>
-                    <div class="text-3xl sm:text-4xl font-extrabold">১০০%</div>
-                    <div class="text-xs uppercase tracking-wider mt-1 text-sky-200">প্র্যাকটিক্যাল ক্লাস</div>
-                </div>
-                <div class="bg-youth-orange text-white p-7 rounded-md shadow-md flex flex-col items-center justify-center">
-                    <i class="fa-solid fa-certificate text-3xl mb-3"></i>
-                    <div class="text-3xl sm:text-4xl font-extrabold">সরকারি</div>
-                    <div class="text-xs uppercase tracking-wider mt-1 text-orange-100">অনুমোদিত সনদ</div>
-                </div>
-                <div class="bg-youth-teal text-white p-7 rounded-md shadow-md flex flex-col items-center justify-center">
-                    <i class="fa-solid fa-laptop-code text-3xl mb-3"></i>
-                    <div class="text-3xl sm:text-4xl font-extrabold">৯+ কোর্স</div>
-                    <div class="text-xs uppercase tracking-wider mt-1 text-sky-200">বেসিক ও ডিপ্লোমা</div>
-                </div>
-                <div class="bg-youth-orange text-white p-7 rounded-md shadow-md flex flex-col items-center justify-center">
-                    <i class="fa-solid fa-user-check text-3xl mb-3"></i>
-                    <div class="text-3xl sm:text-4xl font-extrabold">নিয়মিত</div>
-                    <div class="text-xs uppercase tracking-wider mt-1 text-orange-100">সকাল ও বিকাল ব্যাচ</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section (Matching Youth ICT Screenshot 3 Bottom) -->
-    <section id="about" class="py-16 bg-slate-100 border-t border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-youth-orange">বিশ্বের সর্বাধুনিক প্রযুক্তি দ্বারা নির্মিত আমাদের প্রশিক্ষণ ব্যবস্থা</h2>
-                <p class="text-slate-600 text-sm mt-1">আপনিও হতে পারেন একজন দক্ষ আইটি পেশাজীবী — চেষ্টা আপনার, দায়িত্ব আমাদের</p>
-            </div>
-
-            <div class="grid lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-5">
-                    <div class="bg-youth-teal text-white rounded-2xl p-6 text-center shadow-xl border-4 border-white">
-                        <h3 class="text-2xl font-bold text-amber-300">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</h3>
-                        <p class="text-sm text-sky-200 mt-1 mb-4">পরিচালিত: Youth ICT (youthict.org)</p>
-                        <img src="exam.jpeg" alt="পরীক্ষার হলরুম" class="w-full h-56 object-cover rounded-xl mb-4 border-2 border-youth-orange">
-                        <div class="bg-youth-orange text-white py-2 px-4 rounded-lg font-bold text-sm">
-                            পরিচালনায়: মোঃ জাহাঙ্গীর হোসেন (এম.এ)
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-slate-200 text-slate-700 text-sm sm:text-base leading-relaxed space-y-4 text-justify">
-                    <p>
-                        আপনাকে অবহিত করা যাচ্ছে যে, <strong>ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</strong> (রুহিয়া, ঠাকুরগাঁও) গণপ্রজাতন্ত্রী বাংলাদেশ সরকার অনুমোদিত প্রতিষ্ঠান <strong>Youth ICT (youthict.org)</strong> কর্তৃক পরিচালিত একটি নির্ভরযোগ্য তথ্যপ্রযুক্তি প্রশিক্ষণ কেন্দ্র। আমাদের মূল লক্ষ্য দক্ষ জনবল সৃষ্টির মাধ্যমে বেকারত্ব দূর করে দেশকে এগিয়ে নিয়ে যাওয়া।
-                    </p>
-                    <p>
-                        তৃণমূল পর্যায়ে থাকা শিক্ষার্থীদের জন্য মানসম্মত কম্পিউটার প্রশিক্ষণ পরিচালনার লক্ষ্যে আমরা প্রতিটি শিক্ষার্থীর জন্য আলাদা কম্পিউটারের মাধ্যমে হাতে-কলমে ব্যবহারিক ক্লাস নিশ্চিত করি। আমাদের প্রতিষ্ঠান থেকে প্রশিক্ষণ নিয়ে বহু শিক্ষার্থী সরকারি-বেসরকারি বিভিন্ন প্রতিষ্ঠানে কর্মরত আছেন এবং ফ্রিল্যান্সিংয়ের মাধ্যমে আত্মকর্মসংস্থান সৃষ্টি করেছেন।
-                    </p>
-                    <p class="font-semibold text-youth-teal">
-                        কোর্স শেষে মূল্যায়ন পরীক্ষার মাধ্যমে সরকারি অনুমোদিত সনদ প্রদান করা হয়, যা সরাসরি youthict.org ওয়েবসাইটে অনলাইনে ভেরিফিকেশন করা যায়।
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Trust & Real Photo Gallery -->
-    <section id="gallery" class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-youth-orange">ফটো গ্যালারী — বাস্তব প্রশিক্ষণ ও পরীক্ষা</h2>
-                <p class="text-slate-600 text-sm mt-1">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারের নিয়মিত ক্লাস ও মূল্যায়ন পরীক্ষার বাস্তব চিত্র</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="rounded-xl overflow-hidden shadow-md border border-slate-200 bg-slate-50">
-                    <img src="training1.jpeg" alt="কম্পিউটার ল্যাব ক্লাস" class="w-full h-60 object-cover">
-                    <div class="p-4 text-center font-bold text-youth-teal text-sm">নিয়মিত কম্পিউটার ল্যাব প্র্যাকটিক্যাল ক্লাস</div>
-                </div>
-                <div class="rounded-xl overflow-hidden shadow-md border border-slate-200 bg-slate-50">
-                    <img src="practical.jpeg" alt="হাতে-কলমে প্রশিক্ষণ" class="w-full h-60 object-cover">
-                    <div class="p-4 text-center font-bold text-youth-teal text-sm">পরিচালকের সরাসরি তত্ত্বাবধানে হাতে-কলমে প্রশিক্ষণ</div>
-                </div>
-                <div class="rounded-xl overflow-hidden shadow-md border border-slate-200 bg-slate-50">
-                    <img src="exam.jpeg" alt="সনদ মূল্যায়ন পরীক্ষা" class="w-full h-60 object-cover">
-                    <div class="p-4 text-center font-bold text-youth-teal text-sm">কোর্স সমাপনী মূল্যায়ন পরীক্ষা</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Online Registration Form (Matching Youth ICT Screenshot 5) -->
-    <section id="admission" class="pb-16">
-        <div class="bg-youth-teal text-white py-8 px-4 mb-10">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-2xl sm:text-3xl font-bold">অনলাইন রেজিস্ট্রেশনের ফর্ম</h2>
-                <p class="text-xs sm:text-sm text-sky-200 mt-1">শিক্ষার্থীদের সঠিকভাবে নিচে আবেদন করুন। ইমেইল এবং মোবাইল বাধ্যতামূলক।</p>
-            </div>
-        </div>
-
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden grid lg:grid-cols-12">
-                <!-- Left Form Fields -->
-                <div class="lg:col-span-7 p-6 sm:p-8">
-                    <h3 class="text-center font-bold text-youth-orange text-lg mb-6 border-b pb-3">শিক্ষার্থীদের আবেদন ফরম</h3>
-                    <form id="admission-form" class="space-y-4 text-sm">
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Student Name (শিক্ষার্থীর নাম) *</label>
-                            <input type="text" id="student-name" required placeholder="Full Name" class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none">
-                        </div>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Father's Name (পিতার নাম) *</label>
-                                <input type="text" id="father-name" required placeholder="Father's Name" class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none">
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Mother's Name (মাতার নাম) *</label>
-                                <input type="text" id="mother-name" required placeholder="Mother's Name" class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none">
-                            </div>
-                        </div>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">জন্ম তারিখ (Date of Birth) *</label>
-                                <input type="date" id="dob" required class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none">
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">লিঙ্গ (Gender) *</label>
-                                <div class="flex items-center gap-6 pt-2">
-                                    <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" value="পুরুষ" checked class="accent-orange-600"> পুরুষ</label>
-                                    <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" value="মহিলা" class="accent-orange-600"> মহিলা</label>
+                        <!-- Right Side Institute Info Card -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white rounded-2xl border-2 border-youth-teal/20 shadow-xl overflow-hidden">
+                                <div class="bg-youth-teal text-white p-5 flex items-center justify-between">
+                                    <div>
+                                        <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">প্রতিষ্ঠানের তথ্য</span>
+                                        <h3 class="text-xl font-bold mt-0.5">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</h3>
+                                    </div>
+                                    <img src="logo.jpeg" alt="মোঃ জাহাঙ্গীর হোসেন" class="w-14 h-14 rounded-full object-cover border-2 border-amber-400 shrink-0">
+                                </div>
+                                <div class="p-5 sm:p-6 space-y-3.5 text-sm text-slate-700">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fa-solid fa-user-tie text-youth-orange mt-1 shrink-0"></i>
+                                        <div>
+                                            <strong class="text-slate-900">পরিচালনায়ঃ</strong> মোঃ জাহাঙ্গীর হোসেন (এম.এ, জিডিসিএ)
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fa-solid fa-award text-emerald-600 mt-1 shrink-0"></i>
+                                        <div>
+                                            <strong class="text-slate-900">সনদ কর্তৃপক্ষঃ</strong> যুব উন্নয়ন কম্পিউটার ও শর্টহ্যান্ড প্রশিক্ষণ কেন্দ্র (সরকারি সনদ যা দেশে ও বিদেশে সরকারি-বেসরকারি চাকরিতে গ্রহণযোগ্য)
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fa-solid fa-calendar-days text-blue-600 mt-1 shrink-0"></i>
+                                        <div>
+                                            <strong class="text-slate-900">কোর্সের মেয়াদঃ</strong> ৩ মাস, ৬ মাস এবং ১ বছর মেয়াদী নিয়মিত ব্যাচ।
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fa-solid fa-phone-volume text-green-600 mt-1 shrink-0"></i>
+                                        <div>
+                                            <strong class="text-slate-900">সরাসরি কল ও হোয়াটসঅ্যাপঃ</strong> <a href="tel:01715672225" class="text-youth-orange font-bold hover:underline">01715-672225</a><br>
+                                            <strong class="text-slate-900">ইমেইলঃ</strong> <a href="mailto:jhjisan@gmail.com" class="text-youth-teal font-semibold hover:underline">jhjisan@gmail.com</a> (অফিস)
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fa-solid fa-location-dot text-rose-600 mt-1 shrink-0"></i>
+                                        <div>
+                                            <strong class="text-slate-900">ঠিকানাঃ</strong> ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার (রুহিয়া বালিকা উচ্চ বিদ্যালয় গেইট সম্মুখে), রুহিয়া, ঠাকুরগাঁও।
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">মোবাইল নম্বর *</label>
-                                <input type="tel" id="student-phone" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none">
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">শিক্ষাগত যোগ্যতা *</label>
-                                <select id="education" required class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none bg-white">
-                                    <option value="JSC / অষ্টম">JSC / অষ্টম</option>
-                                    <option value="SSC / সমমান" selected>SSC / সমমান</option>
-                                    <option value="HSC / সমমান">HSC / সমমান</option>
-                                    <option value="Honours / Degree">Honours / Degree</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">আঞ্চলিক শাখা (Branch)</label>
-                                <input type="text" value="ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার, রুহিয়া" readonly class="w-full px-3.5 py-2 rounded border border-slate-200 bg-slate-100 text-slate-700 font-semibold">
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">কোর্স নির্বাচন করুন (Course) *</label>
-                                <select id="selected-course" required class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none bg-white">
-                                    <option value="">-- Course --</option>
-                                    <option value="Office Application Program (৩/৬ মাস)">Office Application Program (৩/৬ মাস)</option>
-                                    <option value="Advance Office Application Programme (৬ মাস)">Advance Office Application Programme (৬ মাস)</option>
-                                    <option value="Digital Marketing (৩/৬ মাস)">Digital Marketing (৩/৬ মাস)</option>
-                                    <option value="Diploma in Computer Science & ICT (১ বছর)">Diploma in Computer Science & ICT (১ বছর)</option>
-                                    <option value="Professional Graphics Design (৬ মাস/১ বছর)">Professional Graphics Design (৬ মাস/১ বছর)</option>
-                                    <option value="Web Design & Development (৬ মাস/১ বছর)">Web Design & Development (৬ মাস/১ বছর)</option>
-                                    <option value="Hardware & Networking (৩/৬ মাস)">Hardware & Networking (৩/৬ মাস)</option>
-                                    <option value="AutoCAD 2D & 3D (৩/৬ মাস)">AutoCAD 2D & 3D (৩/৬ মাস)</option>
-                                    <option value="Short-Hand & Secretarial Science (৩/৬ মাস)">Short-Hand & Secretarial Science (৩/৬ মাস)</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">বর্তমান ঠিকানা *</label>
-                            <input type="text" id="student-address" required placeholder="গ্রাম, ইউনিয়ন, রুহিয়া, ঠাকুরগাঁও" class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none">
-                        </div>
-
-                        <button type="submit" class="bg-youth-orange hover-youth-orange text-white font-bold px-8 py-2.5 rounded shadow transition text-base">
-                            সাবমিট করুন
-                        </button>
-                    </form>
-
-                    <!-- Confirmation Box -->
-                    <div id="form-success" class="hidden mt-5 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
-                        <p class="font-bold">✅ আবেদন ফরম প্রস্তুত হয়েছে!</p>
-                        <p id="success-details" class="mt-1"></p>
-                        <p class="text-xs text-emerald-700 mt-1">WhatsApp ওপেন হলে <strong>Send</strong> বাটনে চাপ দিন। সরাসরি ভর্তির জন্য ২ কপি ছবি ও এনআইডি/জন্ম নিবন্ধনের ফটোকপিসহ অফিসে আসুন।</p>
                     </div>
                 </div>
+            </section>
 
-                <!-- Right Side Info Panel matching screenshot -->
-                <div class="lg:col-span-5 bg-gradient-to-b from-sky-950 via-youth-teal to-slate-950 text-white p-8 flex flex-col justify-between items-center text-center">
-                    <div class="mt-4">
-                        <img src="logo.jpeg" alt="মোঃ জাহাঙ্গীর হোসেন" class="w-32 h-32 rounded-full object-cover border-4 border-white shadow-xl mx-auto">
-                        <h4 class="font-bold text-lg text-amber-300 mt-3">মোঃ জাহাঙ্গীর হোসেন (এম.এ)</h4>
-                        <p class="text-xs text-sky-200">পরিচালক, ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</p>
+            <!-- Quick Navigation Cards on Landing Page -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <button onclick="switchPage('courses')" class="bg-white p-6 rounded-xl shadow-md border border-slate-100 hover:border-youth-orange transition text-left group">
+                        <div class="w-12 h-12 rounded-lg bg-orange-100 text-youth-orange flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-lg group-hover:text-youth-orange">আমাদের কোর্সসমূহ</h4>
+                        <p class="text-xs text-slate-500 mt-1">৩ মাস, ৬ মাস ও ১ বছর মেয়াদী ৭টি কোর্স দেখুন ›</p>
+                    </button>
+
+                    <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-xl shadow-md border border-slate-100 hover:border-youth-teal transition text-left group">
+                        <div class="w-12 h-12 rounded-lg bg-sky-100 text-youth-teal flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-lg group-hover:text-youth-teal">রেজাল্ট ও সার্টিফিকেট</h4>
+                        <p class="text-xs text-slate-500 mt-1">সরাসরি youthict.org থেকে ফলাফল ও সনদ যাচাই ›</p>
+                    </a>
+
+                    <button onclick="switchPage('gallery')" class="bg-white p-6 rounded-xl shadow-md border border-slate-100 hover:border-emerald-600 transition text-left group">
+                        <div class="w-12 h-12 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-images"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-lg group-hover:text-emerald-700">ফটো গ্যালারী</h4>
+                        <p class="text-xs text-slate-500 mt-1">বাস্তব কম্পিউটার ল্যাব ও পরীক্ষার খণ্ডচিত্র দেখুন ›</p>
+                    </button>
+
+                    <button onclick="switchPage('admission')" class="bg-white p-6 rounded-xl shadow-md border border-slate-100 hover:border-youth-orange transition text-left group">
+                        <div class="w-12 h-12 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-lg group-hover:text-youth-orange">অনলাইন ভর্তি ফরম</h4>
+                        <p class="text-xs text-slate-500 mt-1">ঘরে বসেই পছন্দের কোর্সে ভর্তির আবেদন করুন ›</p>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 2: COURSES PAGE (SEPARATE VIEW) -->
+        <div id="page-courses" class="page-view hidden">
+            <div class="bg-youth-teal text-white py-8 px-4">
+                <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold">কোর্সসমূহ ও প্রশিক্ষণের মেয়াদ</h2>
+                        <p class="text-xs sm:text-sm text-sky-200 mt-1">Youth ICT অনুমোদিত কারিকুলাম — ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার, রুহিয়া, ঠাকুরগাঁও</p>
+                    </div>
+                    <button onclick="switchPage('home')" class="bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-md text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-house mr-1"></i> হোম পেজে ফিরুন
+                    </button>
+                </div>
+            </div>
+
+            <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Dynamic Duration Filter Tabs -->
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+                    <button onclick="filterDynamicCourses('all')" id="btn-all" class="dyn-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-youth-orange text-white shadow transition">
+                        সকল কোর্স (৭টি)
+                    </button>
+                    <button onclick="filterDynamicCourses('3m')" id="btn-3m" class="dyn-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-orange-50 transition">
+                        ৩ মাস মেয়াদী
+                    </button>
+                    <button onclick="filterDynamicCourses('6m')" id="btn-6m" class="dyn-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-orange-50 transition">
+                        ৬ মাস মেয়াদী (অফলাইন ও অনলাইন)
+                    </button>
+                    <button onclick="filterDynamicCourses('1y')" id="btn-1y" class="dyn-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-orange-50 transition">
+                        ১ বছর মেয়াদী (ডিপ্লোমা)
+                    </button>
+                </div>
+
+                <!-- 7 Specific Courses Grid -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7" id="dynamic-courses-grid">
+                    
+                    <!-- 1. কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম — ৩ মাস -->
+                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="3m">
+                        <div class="h-44 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 p-5 text-white flex flex-col justify-between">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-slate-950/40 text-xs font-bold px-3 py-1 rounded-full">মেয়াদ: ৩ মাস</span>
+                                <div class="flex gap-1 text-xs font-bold">
+                                    <span class="bg-blue-700 px-2 py-1 rounded">Word</span>
+                                    <span class="bg-emerald-700 px-2 py-1 rounded">Excel</span>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold leading-snug">কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম</h3>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
+                                    <span><i class="fa-regular fa-clock text-youth-orange mr-1"></i> মেয়াদ: ৩ মাস</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">সরকারি সনদপ্রাপ্ত</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mb-4">MS Word, MS Excel, MS PowerPoint, বাংলা ও ইংরেজি টাইপিং (বিজয় ও অভ্র) এবং ইন্টারনেট ব্যবহার।</p>
+                            </div>
+                            <button onclick="selectCourseAndOpenAdmission('কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম (৩ মাস)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
+                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="bg-youth-orange text-white p-5 rounded-xl shadow-lg my-6 w-full">
-                        <p class="text-sm font-medium leading-relaxed">
-                            সকল তথ্য সঠিকভাবে পূরণ করুন। অন্যথায়, আপনার আবেদনটি সম্পূর্ণ হবেনা। প্রয়োজনে হেল্প লাইনে যোগাযোগ করুন:
-                        </p>
-                        <p class="text-xl font-extrabold mt-2 tracking-wide">01715-672225</p>
+                    <!-- 2. এ্যাডভান্স কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম — ৬ মাস -->
+                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="6m">
+                        <div class="h-44 bg-gradient-to-r from-indigo-900 via-purple-800 to-orange-600 p-5 text-white flex flex-col justify-between">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-slate-950/40 text-xs font-bold px-3 py-1 rounded-full">মেয়াদ: ৬ মাস</span>
+                                <i class="fa-solid fa-laptop-file text-2xl text-amber-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold leading-snug">এ্যাডভান্স কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম</h3>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
+                                    <span><i class="fa-regular fa-clock text-youth-orange mr-1"></i> মেয়াদ: ৬ মাস</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">সরকারি সনদপ্রাপ্ত</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mb-4">অ্যাডভান্সড এক্সেল ফর্মুলা ও হিসাব-নিকাশ, MS Access ডাটাবেজ, অফিসিয়াল ডকুমেন্টেশন ও ই-সেবা।</p>
+                            </div>
+                            <button onclick="selectCourseAndOpenAdmission('এ্যাডভান্স কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম (৬ মাস)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
+                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="w-full rounded-xl overflow-hidden border-2 border-white/30">
-                        <img src="training1.jpeg" alt="কম্পিউটার ল্যাব" class="w-full h-40 object-cover">
+                    <!-- 3. ডিপ্লোমা ইন কম্পিউটার — ১ বছর -->
+                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="1y">
+                        <div class="h-44 bg-gradient-to-r from-teal-800 via-emerald-700 to-teal-600 p-5 text-white flex flex-col justify-between">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">মেয়াদ: ১ বছর</span>
+                                <i class="fa-solid fa-graduation-cap text-2xl text-amber-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold leading-snug">ডিপ্লোমা ইন কম্পিউটার</h3>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
+                                    <span><i class="fa-regular fa-clock text-youth-orange mr-1"></i> মেয়াদ: ১ বছর</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">ডিপ্লোমা সনদ</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mb-4">অফিস অ্যাপ্লিকেশন, ডাটাবেজ ম্যানেজমেন্ট, বেসিক গ্রাফিক্স, হার্ডওয়্যার এবং ইন্টারনেট টেকনোলজি।</p>
+                            </div>
+                            <button onclick="selectCourseAndOpenAdmission('ডিপ্লোমা ইন কম্পিউটার (১ বছর)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
+                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4. এ্যাডভান্স ডিপ্লোমা ইন কম্পিউটার — ১ বছর -->
+                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="1y">
+                        <div class="h-44 bg-gradient-to-r from-blue-900 via-indigo-800 to-cyan-700 p-5 text-white flex flex-col justify-between">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">মেয়াদ: ১ বছর</span>
+                                <i class="fa-solid fa-award text-2xl text-amber-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold leading-snug">এ্যাডভান্স ডিপ্লোমা ইন কম্পিউটার</h3>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
+                                    <span><i class="fa-regular fa-clock text-youth-orange mr-1"></i> মেয়াদ: ১ বছর</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">অ্যাডভান্স ডিপ্লোমা</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mb-4">উচ্চতর অফিস ম্যানেজমেন্ট, প্রোগ্রামিং বেসিক, ওয়েব ডিজাইন, গ্রাফিক্স এবং নেটওয়ার্কিং প্রশিক্ষণ।</p>
+                            </div>
+                            <button onclick="selectCourseAndOpenAdmission('এ্যাডভান্স ডিপ্লোমা ইন কম্পিউটার (১ বছর)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
+                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 5. ডিপ্লোমা ইন শর্টহ্যান্ড — ১ বছর -->
+                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="1y">
+                        <div class="h-44 bg-gradient-to-r from-slate-800 via-youth-teal to-sky-800 p-5 text-white flex flex-col justify-between">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">মেয়াদ: ১ বছর</span>
+                                <i class="fa-solid fa-keyboard text-2xl text-amber-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold leading-snug">ডিপ্লোমা ইন শর্টহ্যান্ড</h3>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
+                                    <span><i class="fa-regular fa-clock text-youth-orange mr-1"></i> মেয়াদ: ১ বছর</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">সরকারি চাকরির বিশেষ কোর্স</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mb-4">সাঁটলিপি (বাংলা ও ইংরেজি), দ্রুত কম্পিউটার মুদ্রাক্ষর এবং অফিস সেক্রেটারিয়াল সায়েন্স প্রশিক্ষণ।</p>
+                            </div>
+                            <button onclick="selectCourseAndOpenAdmission('ডিপ্লোমা ইন শর্টহ্যান্ড (১ বছর)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
+                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6. ডিজিটাল মার্কেটিং — ৬ মাস (অনলাইন) -->
+                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="6m">
+                        <div class="h-44 bg-gradient-to-r from-indigo-950 via-blue-900 to-cyan-700 p-5 text-white flex flex-col justify-between">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-youth-orange text-white text-xs font-bold px-3 py-1 rounded-full">৬ মাস (অনলাইন)</span>
+                                <i class="fa-solid fa-bullhorn text-2xl text-amber-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold leading-snug text-amber-300">ডিজিটাল মার্কেটিং</h3>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
+                                    <span><i class="fa-solid fa-wifi text-youth-orange mr-1"></i> ৬ মাস (অনলাইন ব্যাচ)</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">ফ্রিল্যান্সিং ও সনদ</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mb-4">Facebook ও YouTube মার্কেটিং, SEO, কন্টেন্ট মার্কেটিং এবং আন্তর্জাতিক মার্কেটপ্লেস গাইডলাইন।</p>
+                            </div>
+                            <button onclick="selectCourseAndOpenAdmission('ডিজিটাল মার্কেটিং (৬ মাস - অনলাইন)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
+                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 7. গ্রাফিক্স ডিজাইন — ৬ মাস (অনলাইন) -->
+                    <div class="dyn-course-card bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col" data-duration="6m">
+                        <div class="h-44 bg-gradient-to-r from-purple-800 via-fuchsia-700 to-pink-600 p-5 text-white flex flex-col justify-between">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-youth-orange text-white text-xs font-bold px-3 py-1 rounded-full">৬ মাস (অনলাইন)</span>
+                                <i class="fa-solid fa-pen-nib text-2xl text-amber-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold leading-snug">গ্রাফিক্স ডিজাইন</h3>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
+                                    <span><i class="fa-solid fa-wifi text-youth-orange mr-1"></i> ৬ মাস (অনলাইন ব্যাচ)</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">ফ্রিল্যান্সিং ও সনদ</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mb-4">Adobe Photoshop, Adobe Illustrator, লোগো, ব্যানার, বিজনেস কার্ড ও প্রিন্ট ডিজাইন প্রজেক্ট।</p>
+                            </div>
+                            <button onclick="selectCourseAndOpenAdmission('গ্রাফিক্স ডিজাইন (৬ মাস - অনলাইন)')" class="w-full bg-youth-teal hover:bg-youth-orange text-white font-bold py-2.5 rounded-lg text-sm transition">
+                                ভর্তি আবেদন করুন <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 3: PHOTO GALLERY PAGE (SEPARATE VIEW) -->
+        <div id="page-gallery" class="page-view hidden">
+            <div class="bg-youth-teal text-white py-8 px-4">
+                <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold">ফটো গ্যালারী — বাস্তব প্রশিক্ষণ ও পরীক্ষা</h2>
+                        <p class="text-xs sm:text-sm text-sky-200 mt-1">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টারের নিয়মিত ক্লাস ও মূল্যায়ন পরীক্ষার বাস্তব চিত্র</p>
+                    </div>
+                    <button onclick="switchPage('home')" class="bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-md text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-house mr-1"></i> হোম পেজে ফিরুন
+                    </button>
+                </div>
+            </div>
+
+            <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-3 gap-7">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-slate-200 bg-white">
+                        <img src="training1.jpeg" alt="কম্পিউটার ল্যাব ক্লাস" class="w-full h-64 object-cover">
+                        <div class="p-5">
+                            <span class="bg-orange-100 text-youth-orange text-xs font-bold px-2.5 py-0.5 rounded">বাস্তব ল্যাব ক্লাস</span>
+                            <h3 class="font-bold text-youth-teal text-lg mt-2">নিয়মিত কম্পিউটার ল্যাব প্র্যাকটিক্যাল ক্লাস</h3>
+                            <p class="text-xs text-slate-600 mt-1">প্রতিটি শিক্ষার্থীর জন্য আলাদা কম্পিউটারের মাধ্যমে নিয়মিত ব্যবহারিক ক্লাস পরিচালিত হয়।</p>
+                        </div>
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-md border border-slate-200 bg-white">
+                        <img src="practical.jpeg" alt="হাতে-কলমে প্রশিক্ষণ" class="w-full h-64 object-cover">
+                        <div class="p-5">
+                            <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-0.5 rounded">নিবিড় তত্ত্বাবধান</span>
+                            <h3 class="font-bold text-youth-teal text-lg mt-2">পরিচালকের সরাসরি তত্ত্বাবধানে হাতে-কলমে প্রশিক্ষণ</h3>
+                            <p class="text-xs text-slate-600 mt-1">পরিচালক মোঃ জাহাঙ্গীর হোসেন (এম.এ, জিডিসিএ)-এর সরাসরি তত্ত্বাবধানে পাঠদান।</p>
+                        </div>
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-md border border-slate-200 bg-white">
+                        <img src="exam.jpeg" alt="সনদ মূল্যায়ন পরীক্ষা" class="w-full h-64 object-cover">
+                        <div class="p-5">
+                            <span class="bg-sky-100 text-youth-teal text-xs font-bold px-2.5 py-0.5 rounded">মূল্যায়ন পরীক্ষা</span>
+                            <h3 class="font-bold text-youth-teal text-lg mt-2">কোর্স সমাপনী মূল্যায়ন পরীক্ষা</h3>
+                            <p class="text-xs text-slate-600 mt-1">কোর্স শেষে সুশৃঙ্খল পরিবেশে লিখিত ও ব্যবহারিক পরীক্ষার মাধ্যমে সরকারি সনদ প্রদান।</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 4: ABOUT US PAGE (SEPARATE VIEW) -->
+        <div id="page-about" class="page-view hidden">
+            <div class="bg-youth-teal text-white py-8 px-4">
+                <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold">আমাদের সম্পর্কে (আমাদের গল্প)</h2>
+                        <p class="text-xs sm:text-sm text-sky-200 mt-1">যুব উন্নয়ন কম্পিউটার ও শর্টহ্যান্ড প্রশিক্ষণ কেন্দ্র নিয়ন্ত্রণাধীন ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</p>
+                    </div>
+                    <button onclick="switchPage('home')" class="bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-md text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-house mr-1"></i> হোম পেজে ফিরুন
+                    </button>
+                </div>
+            </div>
+
+            <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5">
+                        <div class="bg-youth-teal text-white rounded-2xl p-6 text-center shadow-xl border-4 border-white">
+                            <p class="text-xs text-sky-200">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার অনুমোদিত</p>
+                            <h3 class="text-xl font-bold text-amber-300 mt-1">যুব উন্নয়ন কম্পিউটার ও শর্টহ্যান্ড প্রশিক্ষণ কেন্দ্র</h3>
+                            <p class="text-xs text-white/90 mt-0.5 mb-4">প্রধান কার্যালয়, ঢাকা নিয়ন্ত্রণাধীন — ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</p>
+                            <img src="exam.jpeg" alt="পরীক্ষার হলরুম" class="w-full h-56 object-cover rounded-xl mb-4 border-2 border-youth-orange">
+                            <div class="bg-youth-orange text-white py-2 px-4 rounded-lg font-bold text-sm">
+                                পরিচালনায়ঃ মোঃ জাহাঙ্গীর হোসেন (এম.এ, জিডিসিএ)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-slate-200 space-y-4">
+                        <h2 class="text-3xl font-extrabold text-youth-orange">আমাদের গল্প</h2>
+                        <div class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-3 text-justify">
+                            <p>
+                                <strong>যুব উন্নয়ন কম্পিউটার ও শর্টহ্যান্ড প্রশিক্ষণ কেন্দ্র</strong> (প্রধান কার্যালয়, ঢাকা) নিয়ন্ত্রণাধীন <strong>ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</strong> (রুহিয়া বালিকা উচ্চ বিদ্যালয় গেইট সম্মুখে, রুহিয়া, ঠাকুরগাঁও)-এর পক্ষ থেকে আপনাদের সকলকে জানাই আন্তরিক শুভেচ্ছা। আধুনিক প্রযুক্তির উন্নয়নের সাথে সাথে কর্মক্ষেত্রে প্রযুক্তিভিত্তিক শিক্ষার ব্যাপক চাহিদা বেড়েই চলেছে।
+                            </p>
+                            <p>
+                                তারই পরিপ্রেক্ষিতে তৃণমূল পর্যায়ে তথ্যপ্রযুক্তিকে আরও প্রসারিত করার লক্ষ্যে আমরা কম্পিউটার ও শর্টহ্যান্ড প্রশিক্ষণ নিয়ে কাজ করে আসছি। ইতোমধ্যে আমাদের প্রতিষ্ঠান থেকে প্রশিক্ষণ নিয়ে বহু শিক্ষার্থী সরকারের বিভিন্ন মন্ত্রণালয়, বিভাগ, অধিদপ্তর, পরিদপ্তর, জেলা ও উপজেলাসহ দেশে ও দেশের বাহিরে বিভিন্ন বেসরকারি প্রতিষ্ঠানে কর্মরত আছেন।
+                            </p>
+                            <p class="font-bold text-youth-teal">
+                                প্রযুক্তি ভিত্তিক জ্ঞান অর্জনে আমরা আছি আপনার পাশে। চেষ্টা আপনার, দায়িত্ব আমাদের।
+                            </p>
+                        </div>
+                        <div class="pt-4 flex flex-wrap gap-3">
+                            <button onclick="switchPage('admission')" class="bg-youth-orange hover-youth-orange text-white px-5 py-2.5 rounded-md font-bold text-sm">
+                                ভর্তির আবেদন করুন
+                            </button>
+                            <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="bg-youth-teal text-white px-5 py-2.5 rounded-md font-bold text-sm">
+                                রেজাল্ট ও সার্টিফিকেট ভেরিফিকেশন
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 5: CONTACT PAGE (SEPARATE VIEW) -->
+        <div id="page-contact" class="page-view hidden">
+            <div class="bg-youth-teal text-white py-8 px-4">
+                <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold">সরাসরি যোগাযোগের ঠিকানা</h2>
+                        <p class="text-xs sm:text-sm text-sky-200 mt-1">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার, রুহিয়া, ঠাকুরগাঁও</p>
+                    </div>
+                    <button onclick="switchPage('home')" class="bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-md text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-house mr-1"></i> হোম পেজে ফিরুন
+                    </button>
+                </div>
+            </div>
+
+            <section class="py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-5">
+                        <div class="flex items-center gap-4 border-b pb-4">
+                            <img src="logo.jpeg" alt="মোঃ জাহাঙ্গীর হোসেন" class="w-16 h-16 rounded-full object-cover border-2 border-youth-orange">
+                            <div>
+                                <span class="text-xs font-bold text-youth-orange uppercase">পরিচালনায়</span>
+                                <h3 class="text-xl font-bold text-youth-teal">মোঃ জাহাঙ্গীর হোসেন (এম.এ, জিডিসিএ)</h3>
+                                <p class="text-xs text-slate-500">পরিচালক, ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 text-sm text-slate-700">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-location-dot text-youth-orange text-lg mt-0.5"></i>
+                                <div>
+                                    <strong class="block text-slate-900">অফিস ঠিকানা:</strong>
+                                    ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার (রুহিয়া বালিকা উচ্চ বিদ্যালয় গেইট সম্মুখে), রুহিয়া, ঠাকুরগাঁও।
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-phone text-emerald-600 text-lg mt-0.5"></i>
+                                <div>
+                                    <strong class="block text-slate-900">সরাসরি কল ও WhatsApp:</strong>
+                                    <a href="tel:01715672225" class="text-youth-orange font-bold text-base">01715-672225</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-envelope text-youth-teal text-lg mt-0.5"></i>
+                                <div>
+                                    <strong class="block text-slate-900">ইমেইল (অফিস):</strong>
+                                    <a href="mailto:jhjisan@gmail.com" class="text-youth-teal font-bold">jhjisan@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-globe text-blue-600 text-lg mt-0.5"></i>
+                                <div>
+                                    <strong class="block text-slate-900">রেজাল্ট ও সার্টিফিকেট ভেরিফিকেশন:</strong>
+                                    <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="text-youth-orange underline font-bold">https://youthict.org/result-verification</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-youth-teal text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-amber-300 mb-3">ভর্তির প্রয়োজনীয় কাগজপত্র</h3>
+                            <ul class="space-y-3 text-sm text-sky-100">
+                                <li><i class="fa-solid fa-check-circle text-amber-400 mr-2"></i>পাসপোর্ট সাইজের রঙিন ছবি (২ কপি)</li>
+                                <li><i class="fa-solid fa-check-circle text-amber-400 mr-2"></i>জাতীয় পরিচয়পত্র অথবা জন্ম নিবন্ধনের ফটোকপি</li>
+                                <li><i class="fa-solid fa-check-circle text-amber-400 mr-2"></i>সর্বশেষ শিক্ষাগত যোগ্যতার সনদ/মার্কশিটের ফটোকপি</li>
+                            </ul>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-sky-800 space-y-3">
+                            <a href="https://wa.me/8801715672225" target="_blank" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded-lg flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> সরাসরি WhatsApp চ্যাট করুন
+                            </a>
+                            <button onclick="switchPage('admission')" class="w-full bg-youth-orange hover-youth-orange text-white font-bold py-3 rounded-lg transition">
+                                অনলাইন ভর্তি ফরম পূরণ করুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 6: ONLINE ADMISSION PAGE (SEPARATE VIEW) -->
+        <div id="page-admission" class="page-view hidden">
+            <div class="bg-youth-teal text-white py-8 px-4 mb-10">
+                <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold">অনলাইন রেজিস্ট্রেশনের ফর্ম</h2>
+                        <p class="text-xs sm:text-sm text-sky-200 mt-1">শিক্ষার্থীদের সঠিকভাবে নিচে আবেদন করুন। মোবাইল নম্বর ও কোর্স নির্বাচন বাধ্যতামূলক।</p>
+                    </div>
+                    <button onclick="switchPage('home')" class="bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-md text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-house mr-1"></i> হোম পেজে ফিরুন
+                    </button>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <div class="bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden grid lg:grid-cols-12">
+                    <!-- Left Form Fields -->
+                    <div class="lg:col-span-7 p-6 sm:p-8">
+                        <h3 class="text-center font-bold text-youth-orange text-lg mb-6 border-b pb-3">শিক্ষার্থীদের আবেদন ফরম</h3>
+                        <form id="admission-form" class="space-y-4 text-sm">
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Student Name (শিক্ষার্থীর নাম) *</label>
+                                <input type="text" id="student-name" required placeholder="Full Name" class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none">
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-semibold text-slate-700 mb-1">Father's Name (পিতার নাম) *</label>
+                                    <input type="text" id="father-name" required placeholder="Father's Name" class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-700 mb-1">Mother's Name (মাতার নাম) *</label>
+                                    <input type="text" id="mother-name" required placeholder="Mother's Name" class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none">
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-semibold text-slate-700 mb-1">জন্ম তারিখ (Date of Birth) *</label>
+                                    <input type="date" id="dob" required class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-700 mb-1">লিঙ্গ (Gender) *</label>
+                                    <div class="flex items-center gap-6 pt-2">
+                                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" value="পুরুষ" checked class="accent-orange-600"> পুরুষ</label>
+                                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" value="মহিলা" class="accent-orange-600"> মহিলা</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-semibold text-slate-700 mb-1">মোবাইল নম্বর *</label>
+                                    <input type="tel" id="student-phone" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-700 mb-1">শিক্ষাগত যোগ্যতা *</label>
+                                    <select id="education" required class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none bg-white">
+                                        <option value="JSC / অষ্টম">JSC / অষ্টম</option>
+                                        <option value="SSC / সমমান" selected>SSC / সমমান</option>
+                                        <option value="HSC / সমমান">HSC / সমমান</option>
+                                        <option value="Honours / Degree">Honours / Degree</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-semibold text-slate-700 mb-1">আঞ্চলিক শাখা (Branch)</label>
+                                    <input type="text" value="ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার, রুহিয়া" readonly class="w-full px-3.5 py-2 rounded border border-slate-200 bg-slate-100 text-slate-700 font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-700 mb-1">কোর্স নির্বাচন করুন (Course) *</label>
+                                    <select id="selected-course" required class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none bg-white">
+                                        <option value="">-- কোর্স নির্বাচন করুন --</option>
+                                        <option value="কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম (৩ মাস)">কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম (৩ মাস)</option>
+                                        <option value="এ্যাডভান্স কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম (৬ মাস)">এ্যাডভান্স কম্পিউটার অফিস এ্যাপ্লিকেশন প্রোগ্রাম (৬ মাস)</option>
+                                        <option value="ডিপ্লোমা ইন কম্পিউটার (১ বছর)">ডিপ্লোমা ইন কম্পিউটার (১ বছর)</option>
+                                        <option value="এ্যাডভান্স ডিপ্লোমা ইন কম্পিউটার (১ বছর)">এ্যাডভান্স ডিপ্লোমা ইন কম্পিউটার (১ বছর)</option>
+                                        <option value="ডিপ্লোমা ইন শর্টহ্যান্ড (১ বছর)">ডিপ্লোমা ইন শর্টহ্যান্ড (১ বছর)</option>
+                                        <option value="ডিজিটাল মার্কেটিং (৬ মাস - অনলাইন)">ডিজিটাল মার্কেটিং (৬ মাস - অনলাইন)</option>
+                                        <option value="গ্রাফিক্স ডিজাইন (৬ মাস - অনলাইন)">গ্রাফিক্স ডিজাইন (৬ মাস - অনলাইন)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">বর্তমান ঠিকানা *</label>
+                                <input type="text" id="student-address" required placeholder="গ্রাম, ইউনিয়ন, রুহিয়া, ঠাকুরগাঁও" class="w-full px-3.5 py-2 rounded border border-slate-300 focus:border-youth-orange outline-none">
+                            </div>
+
+                            <button type="submit" class="bg-youth-orange hover-youth-orange text-white font-bold px-8 py-2.5 rounded shadow transition text-base">
+                                সাবমিট করুন
+                            </button>
+                        </form>
+
+                        <!-- Confirmation Box -->
+                        <div id="form-success" class="hidden mt-5 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+                            <p class="font-bold">✅ আবেদন ফরম প্রস্তুত হয়েছে!</p>
+                            <p id="success-details" class="mt-1"></p>
+                            <p class="text-xs text-emerald-700 mt-1">WhatsApp ওপেন হলে <strong>Send</strong> বাটনে চাপ দিন। সরাসরি ভর্তির জন্য ২ কপি ছবি ও এনআইডি/জন্ম নিবন্ধনের ফটোকপিসহ অফিসে আসুন।</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Side Info Panel -->
+                    <div class="lg:col-span-5 bg-gradient-to-b from-sky-950 via-youth-teal to-slate-950 text-white p-8 flex flex-col justify-between items-center text-center">
+                        <div class="mt-2">
+                            <img src="logo.jpeg" alt="মোঃ জাহাঙ্গীর হোসেন" class="w-32 h-32 rounded-full object-cover border-4 border-white shadow-xl mx-auto">
+                            <h4 class="font-bold text-lg text-amber-300 mt-3">মোঃ জাহাঙ্গীর হোসেন (এম.এ, জিডিসিএ)</h4>
+                            <p class="text-xs text-sky-200">পরিচালক, ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</p>
+                        </div>
+
+                        <div class="bg-youth-orange text-white p-5 rounded-xl shadow-lg my-6 w-full">
+                            <p class="text-sm font-medium leading-relaxed">
+                                সকল তথ্য সঠিকভাবে পূরণ করুন। অন্যথায়, আপনার আবেদনটি সম্পূর্ণ হবেনা। প্রয়োজনে হেল্প লাইনে যোগাযোগ করুন:
+                            </p>
+                            <p class="text-xl font-extrabold mt-2 tracking-wide">01715-672225</p>
+                            <p class="text-xs mt-1 text-orange-100">ইমেইল: jhjisan@gmail.com</p>
+                        </div>
+
+                        <div class="w-full rounded-xl overflow-hidden border-2 border-white/30">
+                            <img src="training1.jpeg" alt="কম্পিউটার ল্যাব" class="w-full h-40 object-cover">
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Floating Contact Bar & Footer (Matching Youth ICT Screenshot 4) -->
-    <footer id="contact" class="bg-youth-teal text-white pt-16 pb-8 mt-12 relative">
+    </main>
+
+    <!-- Footer (Always Visible at Bottom of Every Page View) -->
+    <footer class="bg-youth-teal text-white pt-16 pb-8 mt-14 relative">
         <!-- Floating 3-Column Contact Card -->
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-28 mb-12">
             <div class="bg-[#004b73] rounded-xl shadow-2xl border border-sky-700/50 p-6 sm:p-8 grid md:grid-cols-3 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-sky-600/50">
                 <div class="pt-2 md:pt-0">
                     <i class="fa-solid fa-location-dot text-youth-orange text-xl mb-2"></i>
                     <h4 class="font-bold text-sm uppercase tracking-wider">Address:</h4>
-                    <p class="text-xs sm:text-sm text-sky-100 mt-1">ভাই ভাই ট্রেনিং সেন্টার,<br>রুহিয়া, ঠাকুরগাঁও।</p>
+                    <p class="text-xs sm:text-sm text-sky-100 mt-1">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার<br>(রুহিয়া বালিকা উচ্চ বিদ্যালয় গেইট সম্মুখে),<br>রুহিয়া, ঠাকুরগাঁও।</p>
                 </div>
                 <div class="pt-4 md:pt-0">
                     <i class="fa-solid fa-phone text-youth-orange text-xl mb-2"></i>
                     <h4 class="font-bold text-sm uppercase tracking-wider">Phone & WhatsApp:</h4>
-                    <p class="text-sm sm:text-base font-bold text-amber-300 mt-1">
+                    <p class="text-sm sm:text-base font-bold text-amber-300 mt-2">
                         <a href="tel:01715672225">01715-672225</a>
                     </p>
                 </div>
                 <div class="pt-4 md:pt-0">
-                    <i class="fa-solid fa-globe text-youth-orange text-xl mb-2"></i>
-                    <h4 class="font-bold text-sm uppercase tracking-wider">Main Organization & Verify:</h4>
+                    <i class="fa-solid fa-envelope text-youth-orange text-xl mb-2"></i>
+                    <h4 class="font-bold text-sm uppercase tracking-wider">Email & Verify Link:</h4>
                     <p class="text-xs sm:text-sm text-sky-100 mt-1">
-                        Web: <a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="underline text-amber-300 font-bold">youthict.org</a>
+                        Email: <a href="mailto:jhjisan@gmail.com" class="hover:underline">jhjisan@gmail.com</a><br>
+                        Verify: <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="underline text-amber-300 font-bold">youthict.org/result-verification</a>
                     </p>
                 </div>
             </div>
         </div>
 
-        <!-- Footer Links -->
+        <!-- Footer Columns -->
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-sky-800/70 text-sm">
             <div>
-                <p class="text-xs text-sky-300">Youth ICT (youthict.org) পরিচালিত</p>
-                <h3 class="text-lg font-bold text-white mt-0.5">ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার</h3>
-                <p class="text-xs text-sky-200 mt-1">পরিচালনায়: মোঃ জাহাঙ্গীর হোসেন (এম.এ)</p>
+                <p class="text-[11px] text-sky-300">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার অনুমোদিত</p>
+                <h3 class="text-base font-extrabold text-white leading-snug mt-0.5">
+                    যুব উন্নয়ন কম্পিউটার এন্ড শর্টহ্যান্ড প্রশিক্ষণ কেন্দ্র
+                </h3>
+                <p class="text-xs text-amber-300 font-semibold mt-1">
+                    নিয়ন্ত্রণাধীন: ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার
+                </p>
+                <p class="text-xs text-sky-200 mt-0.5">পরিচালনায়ঃ মোঃ জাহাঙ্গীর হোসেন (এম.এ, জিডিসিএ)</p>
                 <div class="flex gap-2.5 mt-4">
                     <a href="https://wa.me/8801715672225" target="_blank" class="w-8 h-8 rounded-full bg-youth-orange flex items-center justify-center text-white hover:opacity-90"><i class="fa-brands fa-whatsapp"></i></a>
                     <a href="tel:01715672225" class="w-8 h-8 rounded-full bg-youth-orange flex items-center justify-center text-white hover:opacity-90"><i class="fa-solid fa-phone"></i></a>
-                    <a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-youth-orange flex items-center justify-center text-white hover:opacity-90"><i class="fa-solid fa-globe"></i></a>
+                    <a href="mailto:jhjisan@gmail.com" class="w-8 h-8 rounded-full bg-youth-orange flex items-center justify-center text-white hover:opacity-90"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-youth-orange flex items-center justify-center text-white hover:opacity-90"><i class="fa-solid fa-globe"></i></a>
                 </div>
             </div>
 
             <div>
                 <h4 class="font-bold uppercase tracking-wider text-white mb-3">QUICK LINKS</h4>
                 <ul class="space-y-2 text-sky-200 text-xs">
-                    <li><a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">› Certificate Verification (youthict.org)</a></li>
-                    <li><a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">› Exam Result (পরীক্ষার ফলাফল)</a></li>
-                    <li><a href="#admission" class="hover:text-amber-300">› Online Admission Form</a></li>
+                    <li><a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">› সার্টিফিকেট ভেরিফিকেশন</a></li>
+                    <li><a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">› পরীক্ষার ফলাফল (Result)</a></li>
+                    <li><button onclick="switchPage('admission')" class="hover:text-amber-300">› অনলাইন ভর্তি আবেদন</button></li>
                 </ul>
             </div>
 
             <div>
                 <h4 class="font-bold uppercase tracking-wider text-white mb-3">COURSE</h4>
                 <ul class="space-y-2 text-sky-200 text-xs">
-                    <li><a href="#courses" onclick="filterCourseTab('basic')" class="hover:text-amber-300">› Basic Course</a></li>
-                    <li><a href="#courses" onclick="filterCourseTab('diploma')" class="hover:text-amber-300">› Diploma Course</a></li>
-                    <li><a href="#courses" onclick="filterCourseTab('other')" class="hover:text-amber-300">› Other Course</a></li>
+                    <li><button onclick="switchPage('courses'); filterDynamicCourses('3m')" class="hover:text-amber-300">› ৩ মাস মেয়াদী কোর্স</button></li>
+                    <li><button onclick="switchPage('courses'); filterDynamicCourses('6m')" class="hover:text-amber-300">› ৬ মাস মেয়াদী কোর্স (অনলাইন/অফলাইন)</button></li>
+                    <li><button onclick="switchPage('courses'); filterDynamicCourses('1y')" class="hover:text-amber-300">› ১ বছর মেয়াদী ডিপ্লোমা কোর্স</button></li>
                 </ul>
             </div>
 
             <div>
                 <h4 class="font-bold uppercase tracking-wider text-white mb-3">OTHERS</h4>
                 <ul class="space-y-2 text-sky-200 text-xs">
-                    <li><a href="#about" class="hover:text-amber-300">› About Us</a></li>
-                    <li><a href="#contact" class="hover:text-amber-300">› Contact Us</a></li>
-                    <li><a href="#gallery" class="hover:text-amber-300">› Photo Gallery</a></li>
+                    <li><button onclick="switchPage('about')" class="hover:text-amber-300">› আমাদের গল্প (About Us)</button></li>
+                    <li><button onclick="switchPage('contact')" class="hover:text-amber-300">› যোগাযোগ (Contact Us)</button></li>
+                    <li><button onclick="switchPage('gallery')" class="hover:text-amber-300">› ফটো গ্যালারী (Gallery)</button></li>
                 </ul>
             </div>
         </div>
 
         <div class="text-center text-xs text-sky-300 pt-6">
-            &copy; ২০২৬ ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার (রুহিয়া, ঠাকুরগাঁও) | পরিচালিত: <a href="https://youthict.org" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">YouthICT.org</a>
+            &copy; ২০২৬ ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার (রুহিয়া, ঠাকুরগাঁও) | নিয়ন্ত্রণাধীন: <a href="https://youthict.org/result-verification" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">YouthICT.org</a>
         </div>
     </footer>
 
     <!-- Floating WhatsApp Icon -->
-    <a href="https://wa.me/8801715672225?text=আসসালামু%20আলাইকুম,%20ভাই%20ভাই%20কম্পিউটার%20ট্রেনিং%20সেন্টারে%20ভর্তি%20সম্পর্কে%20জানতে%20চাই।" target="_blank" aria-label="WhatsApp" class="fixed bottom-5 right-5 z-50 bg-green-500 hover:bg-green-600 text-white w-13 h-13 p-3.5 rounded-full shadow-xl flex items-center justify-center text-2xl transition transform hover:scale-110">
+    <a href="https://wa.me/8801715672225?text=আসসালামু%20আলাইকুম,%20ভাই%20ভাই%20কম্পিউটার%20ট্রেনিং%20সেন্টারে%20ভর্তি%20সম্পর্কে%20জানতে%20চাই।" target="_blank" aria-label="WhatsApp" class="fixed bottom-5 right-5 z-50 bg-green-500 hover:bg-green-600 text-white p-3.5 rounded-full shadow-xl flex items-center justify-center text-2xl transition transform hover:scale-110">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
     <script>
+        // Single-File Page Switcher (Opens separate page view instead of scrolling down)
+        function switchPage(pageName) {
+            const pages = ['home', 'courses', 'gallery', 'about', 'contact', 'admission'];
+            
+            pages.forEach(p => {
+                const pageEl = document.getElementById('page-' + p);
+                const navEl = document.getElementById('nav-' + p);
+                
+                if (p === pageName) {
+                    pageEl.classList.remove('hidden');
+                    if (navEl && p !== 'admission') {
+                        navEl.classList.add('text-youth-orange');
+                    }
+                } else {
+                    pageEl.classList.add('hidden');
+                    if (navEl && p !== 'admission') {
+                        navEl.classList.remove('text-youth-orange');
+                    }
+                }
+            });
+
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // Jump instantly to top of the newly opened page view
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         // Mobile Menu Toggle
         document.getElementById('mobile-menu-btn').addEventListener('click', () => {
             document.getElementById('mobile-menu').classList.toggle('hidden');
         });
 
-        // Youth ICT Course Category Tabs (Basic, Diploma, Other)
-        function filterCourseTab(category) {
-            const cards = document.querySelectorAll('.youth-course-card');
-            const tabs = document.querySelectorAll('.course-tab');
+        // Dynamic Course Duration Filter
+        function filterDynamicCourses(duration) {
+            const cards = document.querySelectorAll('.dyn-course-card');
+            const buttons = document.querySelectorAll('.dyn-tab');
 
-            tabs.forEach(tab => {
-                if (tab.id === 'tab-' + category) {
-                    tab.classList.add('text-youth-teal', 'border-youth-teal');
-                    tab.classList.remove('text-slate-500', 'border-transparent');
+            buttons.forEach(btn => {
+                if (btn.id === 'btn-' + duration) {
+                    btn.classList.add('bg-youth-orange', 'text-white', 'shadow');
+                    btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
                 } else {
-                    tab.classList.remove('text-youth-teal', 'border-youth-teal');
-                    tab.classList.add('text-slate-500', 'border-transparent');
+                    btn.classList.remove('bg-youth-orange', 'text-white', 'shadow');
+                    btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700');
                 }
             });
 
             cards.forEach(card => {
-                if (card.dataset.category === category) {
-                    card.classList.remove('hidden');
-                    card.classList.add('flex');
+                if (duration === 'all' || card.dataset.duration === duration) {
+                    card.style.display = 'flex';
                 } else {
-                    card.classList.add('hidden');
-                    card.classList.remove('flex');
+                    card.style.display = 'none';
                 }
             });
         }
 
-        // Show All Courses
-        function showAllYouthCourses() {
-            const cards = document.querySelectorAll('.youth-course-card');
-            cards.forEach(card => {
-                card.classList.remove('hidden');
-                card.classList.add('flex');
-            });
-        }
-
-        // Select Course and Scroll to Form
-        function selectCourseAndScroll(courseName) {
+        // Select Course and Open Admission Page Directly
+        function selectCourseAndOpenAdmission(courseName) {
+            switchPage('admission');
             document.getElementById('selected-course').value = courseName;
-            document.getElementById('admission').scrollIntoView({ behavior: 'smooth' });
         }
 
         // Submit Form to WhatsApp (01715672225)
@@ -825,7 +966,7 @@
                 `<strong>শিক্ষার্থী:</strong> ${name} | <strong>কোর্স:</strong> ${course} | <strong>আবেদন আইডি:</strong> <span class="font-mono font-bold text-youth-teal">${trackingId}</span>`;
             document.getElementById('form-success').classList.remove('hidden');
 
-            const message = `*নতুন ভর্তি আবেদন - ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার (Youth ICT)*\n` +
+            const message = `*নতুন ভর্তি আবেদন - ভাই ভাই কম্পিউটার ট্রেনিং সেন্টার (youthict.org)*\n` +
                             `--------------------------\n` +
                             `*আবেদন আইডি:* ${trackingId}\n` +
                             `*শিক্ষার্থীর নাম:* ${name}\n` +
