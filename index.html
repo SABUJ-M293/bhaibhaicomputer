@@ -11,6 +11,8 @@
         body {
             font-family: 'Hind Siliguri', sans-serif;
             background-color: #f4f7f9;
+            margin: 0;
+            padding: 0;
         }
         /* Youth ICT Brand Colors */
         .bg-youth-orange { background-color: #f26522; }
@@ -21,6 +23,17 @@
         .bg-youth-teal { background-color: #003b5c; }
         .text-youth-teal { color: #003b5c; }
         .border-youth-teal { border-color: #003b5c; }
+
+        /* Permanently Frozen Top Header Wrapper */
+        #frozen-top-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 9999;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
 
         /* Running Notice Ticker (Medium-Slow Speed) */
         .ticker-wrapper {
@@ -58,9 +71,9 @@
 <body class="text-slate-800 antialiased flex flex-col min-h-screen">
 
     <!-- ========================================================= -->
-    <!-- FROZEN / FIXED TOP HEADER GROUP (MARKED AREA IN SCREENSHOT) -->
+    <!-- PERMANENTLY FROZEN TOP SECTION (MARKED IN SCREENSHOT)     -->
     <!-- ========================================================= -->
-    <div class="sticky top-0 z-50 shadow-md">
+    <div id="frozen-top-wrapper">
         <!-- 1. Top Notice Bar -->
         <div class="bg-white border-b border-orange-200">
             <div class="max-w-7xl mx-auto flex items-center">
@@ -158,11 +171,11 @@
         </header>
     </div>
     <!-- ========================================================= -->
-    <!-- END OF FROZEN TOP HEADER GROUP                            -->
+    <!-- END OF PERMANENTLY FROZEN TOP SECTION                     -->
     <!-- ========================================================= -->
 
-    <!-- MAIN CONTENT CONTAINER -->
-    <main class="flex-1">
+    <!-- MAIN CONTENT CONTAINER (Auto-padded below fixed header) -->
+    <main id="main-content" class="flex-1" style="padding-top: 152px;">
 
         <!-- PAGE 1: LANDING PAGE (HOME) -->
         <div id="page-home" class="page-view">
@@ -890,6 +903,17 @@
     </a>
 
     <script>
+        // Automatically adjust top padding of main content so nothing hides under the permanently frozen header
+        function adjustMainPadding() {
+            const frozenHeader = document.getElementById('frozen-top-wrapper');
+            const mainContent = document.getElementById('main-content');
+            if (frozenHeader && mainContent) {
+                mainContent.style.paddingTop = frozenHeader.offsetHeight + 'px';
+            }
+        }
+        window.addEventListener('load', adjustMainPadding);
+        window.addEventListener('resize', adjustMainPadding);
+
         // Single-File Page Switcher
         function switchPage(pageName) {
             const pages = ['home', 'courses', 'gallery', 'about', 'contact', 'admission'];
@@ -912,12 +936,14 @@
             });
 
             document.getElementById('mobile-menu').classList.add('hidden');
+            adjustMainPadding();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // Mobile Menu Toggle
         document.getElementById('mobile-menu-btn').addEventListener('click', () => {
             document.getElementById('mobile-menu').classList.toggle('hidden');
+            adjustMainPadding();
         });
 
         // Dynamic Course Duration Filter
